@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вода по ёмкостям</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm, a little playful
+   IDEA a sunny kitchen: white tiled wall, an oak shelf, a blue water bottle and glass jars, tape labels on the wall, tags on the shelf edge
+   PICTURE the shelf scene itself, glass drawn with light and sheen, water live and draggable
+   COLOUR white tiles, honey oak, water blue #1a6fe6 to #8ad6ff, deep blue summary band, coral for limits
+   TYPE Unbounded for numbers and headings, Golos Text for the interface, Caveat on the tape
+   LAYOUT slim toolbar, full-width wall with the shelf, blue band with a glass tube chart; phone: bottle and jars two to a shelf */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1218);--ink:light-dark(#0d1d28,#e6f0f6);--mute:light-dark(#566873,#97abb8);--line:light-dark(#dfe6eb,#22313b);--tile:light-dark(#f6f9fb,#0f1a21);--grout:light-dark(#e4ebf0,#16232b);--sun:light-dark(rgba(255,248,228,.9),rgba(70,130,200,.10));--glass:light-dark(#8aa3b5,#7f9cb1);--tint:light-dark(rgba(190,225,245,.30),rgba(120,175,215,.07));--btint:light-dark(rgba(140,200,255,.20),rgba(80,150,230,.10));--g1:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.2));--g2:light-dark(rgba(255,255,255,.14),rgba(255,255,255,.03));--g3:light-dark(rgba(110,150,180,.16),rgba(0,0,0,.28));--shadow:light-dark(rgba(70,45,15,.22),rgba(0,0,0,.55));--oak1:light-dark(#f1d6ab,#7c5839);--oak2:light-dark(#d4a36a,#5c3f27);--oak3:light-dark(#b9874f,#45301d);--tag:light-dark(#ffffff,#132430);--water:light-dark(#1a6fe6,#6cc0ff);--band:light-dark(#0b3d91,#0a2552);--coral:#ff5a3c;--tape:light-dark(rgba(246,229,178,.96),rgba(224,206,150,.96))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.topbar{padding-block:14px;border-bottom:1px solid var(--line)}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.vol{display:flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+.vol input{font:600 16px Unbounded,"Golos Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--glass);border-radius:999px;width:5.4em;min-height:42px;padding:4px 12px;text-align:center}
+.stat{color:var(--mute);font-size:15px;white-space:nowrap}
+.sp{flex:1}
+button{font:500 15px/1 "Golos Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .15s,background .15s}
+button:hover:not(:disabled){border-color:var(--glass)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default}
+button.pri{background:#1a6fe6;border-color:#1a6fe6;color:#fff;font-weight:600}
+button.pri:hover:not(:disabled){background:#155cc2;border-color:#155cc2}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.scene{background-color:var(--tile);background-image:radial-gradient(110% 90% at 8% -20%,var(--sun),transparent 62%),linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);background-size:auto,56px 56px,56px 56px;background-position:0 0,-1px -1px,-1px -1px;padding-block:clamp(30px,4vw,52px)}
+.shelf{display:grid;grid-template-columns:minmax(150px,220px) repeat(auto-fill,minmax(124px,1fr));row-gap:40px}
+.card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.top{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px}
+.base{display:flex;flex-direction:column;align-items:center}
+.plank{position:relative;align-self:stretch;height:18px;background:repeating-linear-gradient(90deg,rgba(90,50,10,.07) 0 1px,transparent 1px 41px),linear-gradient(var(--oak1) 0 5px,var(--oak2) 5px 15px,var(--oak3) 15px)}
+.plank::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--shadow),transparent);pointer-events:none}
+.pt{position:relative;margin-top:-1px;background:var(--tag);border-radius:0 0 12px 12px;padding:9px 14px 10px;text-align:center;box-shadow:0 8px 16px -8px var(--shadow);min-width:96px}
+.amt{font:700 22px/1.15 Unbounded,sans-serif;white-space:nowrap;cursor:text;touch-action:manipulation;border-radius:6px}
+.amt small{font:500 15px "Golos Text",sans-serif;color:var(--mute)}
+.amtin{font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-bottom:2px solid var(--water);border-radius:0;padding:0;margin:0;text-align:center;outline:none;min-width:2ch}
+.capt{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+.mob{display:none}
+.big{font:700 28px/1.15 Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--water)}
+.big.empty{color:var(--coral)}
+.tw{position:relative;width:min(100%,138px);margin-bottom:18px;transform:rotate(-2deg);filter:drop-shadow(0 1px 1.5px rgba(60,40,0,.22))}
+.card:nth-child(odd) .tw{transform:rotate(1.6deg)}
+.tw::before{content:"";position:absolute;inset:0;background:var(--tape);clip-path:polygon(0 10%,3% 0,97% 0,100% 12%,98% 32%,100% 52%,97% 72%,100% 90%,96% 100%,4% 100%,0 88%,2% 66%,0 46%,3% 26%)}
+.tag{position:relative;font:700 26px/1.05 Caveat,cursive;color:#2b2716;background:transparent;border:0;width:100%;text-align:center;padding:8px 10px 6px}
+.tag::placeholder{color:#8f835c}
+.tag:focus-visible{outline:2px dashed #2b2716;outline-offset:-5px}
+.del{position:absolute;top:-15px;right:-14px;width:30px;min-height:30px;padding:0;border-radius:50%;font-size:17px;color:var(--mute);background:var(--bg);border:1.5px solid var(--line);opacity:0;transition:opacity .15s}
+.card:hover .del,.card:focus-within .del{opacity:1}
+.del:hover:not(:disabled){color:var(--coral);border-color:var(--coral)}
+@media(hover:none){.del{opacity:.85}}
+.cup{display:block;width:min(125px,100%);height:auto;touch-action:pan-y;-webkit-touch-callout:none;cursor:ns-resize;overflow:visible;user-select:none;-webkit-user-select:none}
+.bcard .top svg{display:block;width:100%;max-width:210px;height:auto}
+.ol{fill:none;stroke:var(--glass);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rim{fill:none;stroke:var(--glass);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.nk{fill:var(--tint);stroke:var(--glass);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hd{fill:none;stroke:var(--glass);stroke-width:7;stroke-linecap:round}
+.hd2{fill:none;stroke:var(--g1);stroke-width:2.4;stroke-linecap:round}
+.hl{fill:none;stroke:var(--g1);stroke-width:5;stroke-linecap:round}
+.hl2{fill:none;stroke:var(--g1);stroke-width:2;stroke-linecap:round;opacity:.75}
+.tk{stroke:var(--glass);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.rg{fill:none;stroke:var(--glass);stroke-width:1.2;opacity:.55;vector-effect:non-scaling-stroke}
+.rgl{fill:none;stroke:var(--g1);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.tl{font:500 18px "Golos Text",sans-serif;fill:var(--mute)}
+.bub circle{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2}
+.lvl{transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.drag .lvl{transition-duration:.06s}
+.wv{animation:drift 2.6s linear infinite}
+@keyframes drift{to{transform:translateX(50px)}}
+.sum{background:var(--band);color:#fff;padding-block:clamp(30px,4vw,56px)}
+.sum h2{font:700 clamp(24px,3vw,32px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.sumgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,64px);align-items:start}
+.notes p{margin:0 0 10px;max-width:52ch;color:rgba(255,255,255,.9)}
+.tube{position:relative;display:flex;height:62px;padding:5px;border-radius:31px;border:2px solid rgba(255,255,255,.42);background:rgba(255,255,255,.06)}
+.tube::after{content:"";position:absolute;left:24px;right:24px;top:10px;height:9px;border-radius:9px;background:rgba(255,255,255,.3);pointer-events:none}
+.segs{display:flex;flex:1;border-radius:26px;overflow:hidden}
+.seg{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#06325f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;border-right:2px solid var(--band);transition:flex-basis .45s}
+.seg:last-child{border-right:0}
+.seg.rest{color:#fff;background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 28px;margin:18px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.legend i{flex:none;width:14px;height:14px;border-radius:4px}
+.legend .h{background:repeating-linear-gradient(45deg,rgba(255,255,255,.8) 0 3px,transparent 3px 6px);outline:1px solid rgba(255,255,255,.6)}
+.legend b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend span{white-space:nowrap;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}
+.toast{position:fixed;left:50%;bottom:20px;z-index:5;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#0d1d28;color:#fff;border:1px solid rgba(255,255,255,.14);padding:12px 18px;border-radius:14px;font-size:15px;width:max-content;max-width:min(92vw,520px);box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.wv{animation:none}.lvl,.seg,.toast{transition:none}}
+@media(max-width:900px){.sumgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.topbar{padding-block:12px}
+.tb{gap:10px}
+.stat{display:none}
+.vol{order:1}
+#addb{order:2;margin-left:auto;padding:0 16px}
+.sp{order:3;flex:1 1 100%;height:0}
+#undo,#drain{order:4;flex:1 1 0;padding:0 10px}
+.scene{background-size:auto,44px 44px,44px 44px;padding-block:24px 30px}
+.shelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
+.bcard{grid-column:span 2}
+.top{padding:0 4px}
+.tw{margin-bottom:12px}
+.tag{font-size:20px;padding:6px 6px 4px}
+.del{top:-12px;right:-8px}
+.pt{padding:7px 8px 8px;min-width:0;border-radius:0 0 10px 10px}
+.amt{font-size:17px}
+.amt small{font-size:13px}
+.big{font-size:22px}
+.mob{display:block}
+.legend{gap:0}
+.toast{bottom:max(16px,env(safe-area-inset-bottom,0px))}
+}
+.err{margin:0 0 20px;padding:12px 16px;border-radius:12px;background:#fff1ee;color:#8a1f0e;font-size:15px;max-width:640px}
+</style>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('err');if(b){b.hidden=false;b.textContent='Ошибка на странице: '+(e.message||'неизвестная')+(e.lineno?' (строка '+e.lineno+')':'')}});</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb9ff"/><stop offset=".22" stop-color="#2a80e8"/><stop offset="1" stop-color="#0a4aae"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset=".16" style="stop-color:var(--g2)"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".9" style="stop-color:var(--g3)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient>
+<linearGradient id="capg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5aa6ff"/><stop offset=".35" stop-color="#1a6fe6"/><stop offset="1" stop-color="#0b4fb8"/></linearGradient>
+</defs></svg>
+<header class="band topbar">
+<div class="wrap tb">
+<label class="vol" for="vol">Бутылка на <input id="vol" type="number" inputmode="decimal" min="0.5" max="1000" step="0.5" value="5"> л</label>
+<span class="stat" id="poured"></span>
+<span class="sp"></span>
+<button class="pri" id="addb">+ Ёмкость</button>
+<button id="undo">Отменить</button>
+<button id="drain">Слить всё обратно</button>
+</div>
+</header>
+<main class="band scene">
+<div class="wrap"><p class="err" id="err" hidden></p><noscript><p class="err">Эта страница работает только с JavaScript. Откройте её в браузере, например в Safari или Chrome.</p></noscript></div>
+<div class="wrap shelf" id="shelf"></div>
+</main>
+<section class="band sum">
+<div class="wrap sumgrid">
+<div class="notes"><h2>Куда ушла вода</h2><div id="ins"></div></div>
+<div><div class="tube"><div class="segs" id="bar"></div></div><ul class="legend" id="leg"></ul></div>
+</div>
+</section>
+<div class="toast" id="msg" role="status" aria-live="polite"></div>
+<script>
+{
+const MAX=8,K='five-litres-v1',VMIN=.1,VMAX=1000;
+const TINTS=['#6fd0ff','#ffd166','#ff8fa3','#7ee2a8','#c3a6ff','#ffad6b','#4fd8cf','#f2e9d8'];
+const SH={
+ jar:{t:40,b:153,o:'M14 34Q10 34 10 40L10 144Q10 156 22 156L78 156Q90 156 90 144L90 40Q90 34 86 34Z',c:'M13 37L87 37L87 144Q87 153 78 153L22 153Q13 153 13 144Z',x:'<rect class="nk" x="17" y="20" width="66" height="14" rx="3"/><path class="rg" d="M19 25L81 25M19 29L81 29"/>',r:'<ellipse class="rim" cx="50" cy="20" rx="33" ry="2.4"/>',h:'M20 50L20 136',h2:'M81 56L81 122'},
+ beaker:{t:20,b:153,o:'M10 8L20 15L20 148Q20 156 28 156L82 156Q90 156 90 148L90 8',c:'M23 14L87 14L87 148Q87 153 82 153L28 153Q23 153 23 148Z',x:'<path class="tk" d="M74 119.75L87 119.75M74 86.5L87 86.5M74 53.25L87 53.25M80 136.4L87 136.4M80 103.1L87 103.1M80 69.9L87 69.9M80 36.6L87 36.6"/>',r:'<ellipse class="rim" cx="55" cy="9" rx="35" ry="2.4"/>',h:'M30 30L30 140',h2:'M64 34L64 58'},
+ glass:{t:18,b:148,o:'M8 12L92 12L82 151Q81 156 75 156L25 156Q19 156 18 151Z',c:'M11 14L89 14L80 148L20 148Z',x:'<path d="M20 148L80 148L82 151Q81 156 75 156L25 156Q19 156 18 151Z" fill="var(--g3)"/>',r:'<ellipse class="rim" cx="50" cy="12" rx="42" ry="3"/>',h:'M19 26L26 138',h2:'M83 30L77 118'},
+ mug:{t:26,b:154,o:'M8 18L72 18L72 140Q72 156 56 156L24 156Q8 156 8 140Z',c:'M10 20L70 20L70 140Q70 154 56 154L24 154Q10 154 10 140Z',x:'<path class="hd" d="M72 46Q95 46 95 78Q95 110 72 110"/><path class="hd2" d="M75 50Q91 51 91 76"/>',r:'<ellipse class="rim" cx="40" cy="18" rx="32" ry="2.4"/>',h:'M16 34L16 132',h2:'M64 40L64 118'},
+ pot:{t:68,b:154,o:'M12 60L88 60L88 146Q88 156 78 156L22 156Q12 156 12 146Z',c:'M14 62L86 62L86 146Q86 154 78 154L22 154Q14 154 14 146Z',x:'<path class="hd" d="M5 60L95 60M12 76L2 76M88 76L98 76"/>',r:'',h:'M22 76L22 140',h2:'M79 80L79 132'}
+};
+const BCLIP='M87 37L87 50C87 64 73 71 59 81C36 96 25 108 25 126L25 312Q25 325 38 325L162 325Q175 325 175 312L175 126C175 108 164 96 141 81C127 71 113 64 113 50L113 37Z';
+const BOUT='M84 34L84 50C84 62 70 68 56 78C32 94 22 106 22 126L22 312Q22 328 38 328L162 328Q178 328 178 312L178 126C178 106 168 94 144 78C130 68 116 62 116 50L116 34Z';
+const BUB='<g class="bub"><circle cx="30" cy="24" r="2.2"/><circle cx="64" cy="42" r="1.6"/><circle cx="44" cy="70" r="2.6"/><circle cx="72" cy="16" r="1.3"/><circle cx="56" cy="100" r="1.8"/></g>';
+const BBUB='<g class="bub"><circle cx="60" cy="30" r="3"/><circle cx="130" cy="56" r="2.2"/><circle cx="96" cy="96" r="3.4"/><circle cx="150" cy="20" r="1.8"/><circle cx="76" cy="142" r="2.4"/><circle cx="140" cy="170" r="2"/></g>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=x=>Math.round(x*100)/100;
+const fmt=x=>r2(x).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const L=x=>fmt(x)+' л';
+const nm=c=>c.name.trim()||'Без подписи';
+const wave=(a,b)=>{let d=`M${a} 0`,i=0;for(let x=a;x<b;x+=25,i++)d+=`Q${x+12.5} ${i%2?3:-3} ${x+25} 0`;return d+`L${b} 8L${a} 8Z`};
+const water=(id,a,b,h,y,bub,lid)=>`<g clip-path="url(#${id})"><g class="lvl"${lid?` id="${lid}"`:''} style="transform:translateY(${y}px)"><g class="wv"><path d="${wave(a,b)}" fill="#a9e2ff"/></g><rect x="${a}" y="2" width="${b-a}" height="${h}" fill="url(#wg)"/>${bub}</g></g>`;
+const sample=()=>({n:6,total:5,items:[
+ {id:'a1',name:'Семья',amt:1.2,shape:'jar'},
+ {id:'a2',name:'Работа',amt:1.6,shape:'beaker'},
+ {id:'a3',name:'Учёба',amt:.6,shape:'glass'},
+ {id:'a4',name:'Здоровье',amt:.3,shape:'mug'},
+ {id:'a5',name:'Отдых',amt:.3,shape:'pot'}]});
+const valid=d=>!!d&&typeof d.total==='number'&&d.total>=VMIN&&d.total<=VMAX&&Array.isArray(d.items)&&d.items.length<=MAX&&Number.isInteger(d.n)&&d.items.every(c=>c&&typeof c.id==='string'&&/^[a-z0-9]{1,12}$/.test(c.id)&&typeof c.name==='string'&&typeof c.amt==='number'&&c.amt>=0&&c.amt<=d.total&&Object.prototype.hasOwnProperty.call(SH,c.shape))&&d.items.reduce((a,c)=>a+c.amt,0)<=d.total+1e-6;
+let S=null,U=[],tt=0;
+const used=()=>r2(S.items.reduce((a,c)=>a+c.amt,0));
+const rem=()=>r2(S.total-used());
+const snap=()=>JSON.stringify(S);
+const push=s=>{U.push(s||snap());if(U.length>60)U.shift()};
+const save=()=>{try{localStorage.setItem(K,snap())}catch(e){}};
+const old=d=>{if(d&&typeof d==='object'&&d.total===undefined)d.total=5;return d};
+const load=()=>{try{const d=old(JSON.parse(localStorage.getItem(K)));return valid(d)?d:null}catch(e){return null}};
+const say=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>m.classList.remove('on'),4200)};
+const lvlY=c=>{const s=SH[c.shape];return c.amt>0?s.b-c.amt/S.total*(s.b-s.t):s.b+6};
+const bY=()=>{const R=rem();return R>0?325-R/S.total*225:331};
+
+const bottleHTML=()=>`<div class="card bcard"><div class="top"><svg id="bt" viewBox="0 0 250 340" role="img">
+<defs><clipPath id="cl-bt"><path d="${BCLIP}"/></clipPath></defs>
+<ellipse cx="100" cy="333" rx="84" ry="5" fill="var(--shadow)"/>
+<path d="${BCLIP}" fill="var(--btint)"/>
+${water('cl-bt',-100,300,240,bY(),BBUB,'btl')}
+<path d="${BCLIP}" fill="url(#gl)"/>
+<path class="rg" d="M25 160Q100 168 175 160M25 205Q100 213 175 205M25 250Q100 258 175 250M25 292Q100 300 175 292"/>
+<path class="rgl" d="M25 163Q100 171 175 163M25 208Q100 216 175 208M25 253Q100 261 175 253M25 295Q100 303 175 295"/>
+<path class="ol" d="${BOUT}"/>
+<path class="hl" d="M38 134L38 300"/><path class="hl2" d="M163 140L163 292"/><path class="hl2" d="M70 86Q52 98 44 112"/>
+<path class="hd" d="M117 46Q152 46 146 80" style="stroke-width:5"/>
+<rect x="80" y="8" width="40" height="28" rx="6" fill="url(#capg)"/><rect x="76" y="32" width="48" height="8" rx="3" fill="url(#capg)"/>
+<path d="M90 13V31M98 13V31M106 13V31M114 13V31" stroke="rgba(255,255,255,.3)" stroke-width="2"/><rect x="83" y="11" width="5" height="21" rx="2.5" fill="rgba(255,255,255,.45)"/>
+<g id="ticks"></g>
+</svg></div>
+<div class="base"><div class="plank"></div><div class="pt"><span class="capt">в бутылке</span><div class="big" id="rem"></div><span class="capt mob" id="of"></span></div></div></div>`;
+
+const cardHTML=c=>{const s=SH[c.shape],id=c.id;return`<div class="card" data-id="${id}"><div class="top">
+<div class="tw"><input class="tag" id="tag-${id}" maxlength="20" placeholder="Подпись" aria-label="Подпись ёмкости" value="${esc(c.name)}"><button class="del" aria-label="Убрать ёмкость" title="Убрать ёмкость">×</button></div>
+<svg class="cup" viewBox="0 0 100 160" width="125" height="200" role="slider" tabindex="0" aria-valuemin="0">
+<defs><clipPath id="cl-${id}"><path d="${s.c}"/></clipPath></defs>
+<ellipse cx="50" cy="157" rx="42" ry="3.2" fill="var(--shadow)"/>
+<path d="${s.c}" fill="var(--tint)"/>
+${water('cl-'+id,-100,200,170,lvlY(c),BUB)}
+<path d="${s.c}" fill="url(#gl)"/>${s.x}<path class="ol" d="${s.o}"/>${s.r}
+<path class="hl" d="${s.h}"/><path class="hl2" d="${s.h2}"/>
+</svg></div>
+<div class="base"><div class="plank"></div><div class="pt"><div class="amt" tabindex="0" role="button" title="Дважды нажмите, чтобы ввести литры"></div></div></div></div>`};
+
+function setAmt(c,v){const mx=c.amt+rem();c.amt=r2(Math.max(0,Math.min(mx,v)));update()}
+
+function editAmt(el,c){
+ const a=el.querySelector('.amt');if(a.classList.contains('ed'))return;a.classList.add('ed');
+ const inp=document.createElement('input');inp.className='amtin';inp.inputMode='decimal';inp.value=fmt(c.amt);inp.setAttribute('aria-label',`Сколько литров в «${nm(c)}»`);
+ const fit=()=>{inp.style.width=Math.max(2,inp.value.length+.6)+'ch'};fit();
+ a.querySelector('.n').replaceWith(inp);inp.focus();inp.select();
+ let done=false;
+ const fin=(ok,back)=>{if(done)return;done=true;a.classList.remove('ed');
+  const v=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+  if(ok&&isFinite(v)){const want=r2(Math.max(0,v));if(want!==c.amt){push();setAmt(c,want);if(want>c.amt)say(`Столько воды нет: в «${nm(c)}» налито ${L(c.amt)}, больше в бутылке не осталось.`)}}
+  update();if(back)a.focus({preventScroll:true})};
+ inp.addEventListener('input',fit);
+ inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();fin(true,true)}else if(e.key==='Escape'){e.preventDefault();fin(false,true)}});
+ inp.addEventListener('blur',()=>fin(true));
+}
+
+function bindCard(el,c){
+ const svg=el.querySelector('.cup'),tag=el.querySelector('.tag'),am=el.querySelector('.amt');
+ let t0=null,d0=null;
+ let lt=0;
+ am.addEventListener('dblclick',()=>editAmt(el,c));
+ am.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const n=Date.now();if(n-lt<350){e.preventDefault();lt=0;editAmt(el,c)}else lt=n});
+ am.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key==='F2')&&!am.classList.contains('ed')){e.preventDefault();editAmt(el,c)}});
+ tag.addEventListener('focus',()=>{t0=snap()});
+ tag.addEventListener('input',()=>{c.name=tag.value;update()});
+ tag.addEventListener('change',()=>{if(t0&&t0!==snap())push(t0);t0=null;update()});
+ el.querySelector('.del').addEventListener('click',()=>{push();S.items=S.items.filter(x=>x!==c);build();say(`«${nm(c)}» убрана${c.amt>0?`, ${L(c.amt)} вернулись в бутылку`:''}.`)});
+ const fromY=e=>{const r=svg.getBoundingClientRect(),s=SH[c.shape],y=(e.clientY-r.top)/r.height*160,f=(s.b-y)/(s.b-s.t);setAmt(c,Math.round(Math.max(0,Math.min(1,f))*S.total*20)/20)};
+ let tm=0,sx=0,sy=0,moved=false,grab=false;
+ const begin=e=>{d0=snap();svg.classList.add('drag');fromY(e)};
+ const end=()=>{if(!d0)return;svg.classList.remove('drag');if(d0!==snap())push(d0);d0=null;update()};
+ svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'){e.preventDefault();svg.setPointerCapture(e.pointerId);begin(e);return}
+  sx=e.clientX;sy=e.clientY;moved=false;grab=false;const at={clientY:e.clientY};clearTimeout(tm);
+  tm=setTimeout(()=>{if(moved)return;grab=true;begin(at);navigator.vibrate?.(8)},260)});
+ svg.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'&&!grab){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;clearTimeout(tm)}return}
+  if(d0)fromY(e)});
+ svg.addEventListener('touchmove',e=>{if(grab)e.preventDefault()},{passive:false});
+ svg.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){clearTimeout(tm);if(!grab&&!moved)begin(e);grab=false}end()});
+ svg.addEventListener('pointercancel',()=>{clearTimeout(tm);grab=false;end()});
+ svg.addEventListener('contextmenu',e=>e.preventDefault());
+ svg.addEventListener('keydown',e=>{const a=S.total/50,b=S.total/10,d={ArrowUp:a,ArrowRight:a,ArrowDown:-a,ArrowLeft:-a,PageUp:b,PageDown:-b}[e.key];if(d===undefined&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();push();setAmt(c,e.key==='Home'?0:e.key==='End'?c.amt+rem():c.amt+d)});
+}
+
+function build(){
+ const sh=$('#shelf');
+ sh.innerHTML=bottleHTML()+S.items.map(cardHTML).join('');
+ S.items.forEach(c=>bindCard(sh.querySelector(`[data-id="${c.id}"]`),c));
+ update();
+}
+
+function setVol(){
+ const vi=$('#vol'),v=r2(Math.min(VMAX,Math.max(VMIN,parseFloat(String(vi.value).replace(',','.')))));
+ if(!isFinite(v)||v===S.total){vi.value=S.total;return}
+ push();const u=used();
+ if(v>=u){S.total=v;say(`Бутылка теперь на ${L(v)}.`)}
+ else{const k=v/u;S.items.forEach(c=>c.amt=Math.floor(c.amt*k*100)/100);const big=S.items.reduce((a,c)=>c.amt>a.amt?c:a,S.items[0]);big.amt=r2(big.amt+v-used());S.total=v;say(`Бутылка теперь на ${L(v)}. Разлито было больше, поэтому вода в ёмкостях уменьшена пропорционально.`)}
+ update();
+}
+
+function add(){
+ if(S.items.length>=MAX)return;push();
+ const cnt=k=>S.items.filter(c=>c.shape===k).length;
+ const shape=Object.keys(SH).sort((a,b)=>cnt(a)-cnt(b))[0];
+ const c={id:'a'+(S.n++),name:'',amt:0,shape};
+ S.items.push(c);build();document.getElementById('tag-'+c.id)?.focus();
+}
+
+function update(){
+ const R=rem(),u=used(),T=S.total;
+ $('#btl').style.transform=`translateY(${bY()}px)`;
+ const rm=$('#rem');rm.textContent=L(R);rm.classList.toggle('empty',R<=0);
+ $('#poured').textContent=R<=0?'всё разлито':`разлито ${L(u)} из ${L(T)}`;
+ $('#of').textContent=`из ${L(T)}`;
+ $('#undo').disabled=!U.length;$('#drain').disabled=u<=0;$('#addb').disabled=S.items.length>=MAX;
+ {const st=[.1,.25,.5,1,2,2.5,5,10,20,25,50,100,200,250,500].find(x=>T/x<=6)||1000;let t='';
+  for(let i=1;i*st<=T+1e-9;i++){const v=r2(i*st),y=325-v/T*225;t+=`<path class="tk" d="M182 ${y}L192 ${y}"/><text class="tl" x="196" y="${y+6}">${fmt(v)} л</text>`}
+  $('#ticks').innerHTML=t;$('#bt').setAttribute('aria-label',`Бутылка на ${L(T)}`);
+  const vi=$('#vol');if(parseFloat(vi.value)!==T)vi.value=T}
+ S.items.forEach(c=>{
+  const el=document.querySelector(`[data-id="${c.id}"]`);if(!el)return;
+  const svg=el.querySelector('.cup'),a=el.querySelector('.amt');
+  el.querySelector('.lvl').style.transform=`translateY(${lvlY(c)}px)`;
+  if(!a.classList.contains('ed'))a.innerHTML=`<span class="n">${fmt(c.amt)}</span> <small>л</small>`;
+  a.setAttribute('aria-label',`${nm(c)}: ${L(c.amt)}. Нажмите Enter, чтобы ввести число`);
+  svg.setAttribute('aria-valuemax',T);svg.setAttribute('aria-valuenow',c.amt);svg.setAttribute('aria-label',`${nm(c)}: ${L(c.amt)}`);
+ });
+ summary(R);save();
+}
+
+function summary(R){
+ const it=S.items,T=S.total,tint=c=>TINTS[it.indexOf(c)%TINTS.length],pc=x=>Math.round(x/T*100)+' %';
+ $('#bar').innerHTML=it.filter(c=>c.amt>0).map(c=>`<div class="seg" style="flex:0 0 ${c.amt/T*100}%;background:${tint(c)}" title="${esc(nm(c))}: ${L(c.amt)}"></div>`).join('')+(R>0?`<div class="seg rest" style="flex:0 0 ${R/T*100}%" title="В бутылке: ${L(R)}"></div>`:'');
+ $('#leg').innerHTML=it.map(c=>`<li><i style="background:${tint(c)}"></i><b>${esc(nm(c))}</b><span>${L(c.amt)} · ${pc(c.amt)}</span></li>`).join('')+`<li><i class="h"></i><b>В бутылке</b><span>${L(R)} · ${pc(R)}</span></li>`;
+ const P=[];
+ if(!it.length)P.push('Ёмкостей нет. Добавьте первую кнопкой «+ Ёмкость», и вода пойдёт туда.');
+ else{
+  P.push(R<=0?'Бутылка пуста. Чтобы долить в одну ёмкость, сначала отлейте из другой.':`В бутылке ещё ${L(R)}, их можно куда-то налить.`);
+  if(it.length>1){const by=[...it].sort((a,b)=>b.amt-a.amt),hi=by[0],lo=by[by.length-1];
+   if(hi.amt!==lo.amt)P.push(`Больше всего воды в «${esc(nm(hi))}» (${L(hi.amt)}), меньше всего в «${esc(nm(lo))}» (${L(lo.amt)}).`)}
+ }
+ $('#ins').innerHTML=P.map(p=>`<p>${p}</p>`).join('');
+}
+
+$('#addb').addEventListener('click',add);
+$('#vol').addEventListener('change',setVol);
+$('#undo').addEventListener('click',()=>{if(!U.length)return;S=JSON.parse(U.pop());build();say('Последнее действие отменено.')});
+$('#drain').addEventListener('click',()=>{push();S.items.forEach(c=>c.amt=0);update();say('Вся вода снова в бутылке.')});
+let booted=false;
+const start=d=>{if(booted)return;booted=true;try{S=valid(old(d))?d:(load()||sample());build()}catch(err){const b=$('#err');b.hidden=false;b.textContent='Не удалось запустить страницу: '+(err&&err.message||err)}};
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+if(window.claude?.hot?.ready){try{window.claude.hot.ready(start)}catch(e){}setTimeout(()=>start(window.claude?.hot?.data??{}),700)}
+else start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
