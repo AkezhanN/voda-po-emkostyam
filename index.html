@@ -2,19 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Вода по ёмкостям</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, calm, a little playful
-   IDEA a sunny kitchen: white tiled wall, an oak shelf, a blue water bottle and glass jars, tape labels on the wall, tags on the shelf edge
-   PICTURE the shelf scene itself, glass drawn with light and sheen, water live and draggable
-   COLOUR white tiles, honey oak, water blue #1a6fe6 to #8ad6ff, deep blue summary band, coral for limits
+   IDEA a sunny kitchen: white tiled wall, an oak shelf, a big blue water bottle and Kazakh vessels, tape labels on the wall, tags on the shelf edge
+   PICTURE the shelf scene itself; vessels are picked up and tilted to pour, water stays live
+   COLOUR white tiles, honey oak, water from user-chosen colour (default blue), deep blue summary band, coral for limits
    TYPE Unbounded for numbers and headings, Golos Text for the interface, Caveat on the tape
-   LAYOUT slim toolbar, full-width wall with the shelf, blue band with a glass tube chart; phone: bottle and jars two to a shelf */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1218);--ink:light-dark(#0d1d28,#e6f0f6);--mute:light-dark(#566873,#97abb8);--line:light-dark(#dfe6eb,#22313b);--tile:light-dark(#f6f9fb,#0f1a21);--grout:light-dark(#e4ebf0,#16232b);--sun:light-dark(rgba(255,248,228,.9),rgba(70,130,200,.10));--glass:light-dark(#8aa3b5,#7f9cb1);--tint:light-dark(rgba(190,225,245,.30),rgba(120,175,215,.07));--btint:light-dark(rgba(140,200,255,.20),rgba(80,150,230,.10));--g1:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.2));--g2:light-dark(rgba(255,255,255,.14),rgba(255,255,255,.03));--g3:light-dark(rgba(110,150,180,.16),rgba(0,0,0,.28));--shadow:light-dark(rgba(70,45,15,.22),rgba(0,0,0,.55));--oak1:light-dark(#f1d6ab,#7c5839);--oak2:light-dark(#d4a36a,#5c3f27);--oak3:light-dark(#b9874f,#45301d);--tag:light-dark(#ffffff,#132430);--water:light-dark(#1a6fe6,#6cc0ff);--band:light-dark(#0b3d91,#0a2552);--coral:#ff5a3c;--tape:light-dark(rgba(246,229,178,.96),rgba(224,206,150,.96))}
+   LAYOUT deep-blue masthead (tape signature, title, live figure, controls) whose wave edge spills onto the wall, the wall with the shelf, a "Посуда" panel on the right (docked on wide screens, a drawer on narrow ones), blue band with a glass tube chart */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1218);--ink:light-dark(#0d1d28,#e6f0f6);--mute:light-dark(#566873,#97abb8);--line:light-dark(#dfe6eb,#22313b);--tile:light-dark(#f6f9fb,#0f1a21);--grout:light-dark(#e4ebf0,#16232b);--sun:light-dark(rgba(255,248,228,.9),rgba(70,130,200,.10));--glass:light-dark(#8aa3b5,#7f9cb1);--tint:light-dark(rgba(190,225,245,.30),rgba(120,175,215,.07));--btint:light-dark(rgba(140,200,255,.20),rgba(80,150,230,.10));--g1:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.2));--g2:light-dark(rgba(255,255,255,.14),rgba(255,255,255,.03));--g3:light-dark(rgba(110,150,180,.16),rgba(0,0,0,.28));--shadow:light-dark(rgba(70,45,15,.22),rgba(0,0,0,.55));--oak1:light-dark(#f1d6ab,#7c5839);--oak2:light-dark(#d4a36a,#5c3f27);--oak3:light-dark(#b9874f,#45301d);--tag:light-dark(#ffffff,#132430);--water:light-dark(#1a6fe6,#6cc0ff);--band:light-dark(#0b3d91,#0a2552);--coral:#ff5a3c;--tape:light-dark(rgba(246,229,178,.96),rgba(224,206,150,.96));--sel:light-dark(#eef5ff,#0f2238);--w1:#5fb9ff;--w2:#2a80e8;--w3:#0a4aae;--wtop:#a9e2ff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -22,62 +22,149 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.topbar{padding-block:14px;border-bottom:1px solid var(--line)}
-.tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.vol{display:flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
-.vol input{font:600 16px Unbounded,"Golos Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--glass);border-radius:999px;width:5.4em;min-height:42px;padding:4px 12px;text-align:center}
-.stat{color:var(--mute);font-size:15px;white-space:nowrap}
-.sp{flex:1}
-button{font:500 15px/1 "Golos Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .15s,background .15s}
+.mast{position:relative;background:var(--band);color:#fff;padding-block:clamp(18px,2.4vw,28px) clamp(18px,2.2vw,26px)}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 24px}
+.ttl{display:flex;flex-direction:column;align-items:flex-start}
+.sig{position:relative;display:inline-block;margin:0 0 14px -2px;padding:6px 16px 5px;font:700 24px/1 Caveat,cursive;color:#2b2716;transform:rotate(-2.5deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.sig::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tape);clip-path:polygon(0 12%,3% 0,97% 0,100% 14%,98% 40%,100% 64%,97% 88%,95% 100%,5% 100%,0 86%,2% 58%,0 34%)}
+.sig span{position:relative}
+.mast h1{font:700 clamp(26px,3.2vw,40px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em;margin:0}
+.stat{margin:8px 0 0;font-size:16px;color:rgba(255,255,255,.8);white-space:nowrap}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mast button{padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:transparent;border-color:rgba(255,255,255,.32)}
+.mast button:hover:not(:disabled){border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.08)}
+.mast button.pri{background:#fff;border-color:#fff;color:var(--band);font-weight:600}
+.mast button.pri:hover:not(:disabled){background:light-dark(#e4eeff,#d6e6ff);border-color:light-dark(#e4eeff,#d6e6ff)}
+.mast :focus-visible{outline-color:#ffd36b}
+.ic2{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vol{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 5px 0 16px;border:1.5px solid rgba(255,255,255,.32);border-radius:999px;font-weight:500;white-space:nowrap;color:rgba(255,255,255,.9)}
+.vol input{font:600 16px Unbounded,"Golos Text",sans-serif;color:var(--band);background:#fff;border:0;border-radius:999px;width:4em;min-height:34px;padding:2px 8px;text-align:center}
+.vol input:focus{outline:none;box-shadow:0 0 0 3px #ffd36b}
+.wave{position:absolute;left:0;width:100%;height:clamp(12px,1.5vw,20px);fill:var(--band);pointer-events:none;display:block}
+.wave.t{top:-1px}
+.wave.b{bottom:-1px}
+button{font:500 15px/1 "Golos Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
 button:hover:not(:disabled){border-color:var(--glass)}
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.4;cursor:default}
 button.pri{background:#1a6fe6;border-color:#1a6fe6;color:#fff;font-weight:600}
 button.pri:hover:not(:disabled){background:#155cc2;border-color:#155cc2}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.scene{background-color:var(--tile);background-image:radial-gradient(110% 90% at 8% -20%,var(--sun),transparent 62%),linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);background-size:auto,56px 56px,56px 56px;background-position:0 0,-1px -1px,-1px -1px;padding-block:clamp(30px,4vw,52px)}
-.shelf{display:grid;grid-template-columns:minmax(150px,220px) repeat(auto-fill,minmax(124px,1fr));row-gap:40px}
-.card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
-.top{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 6px}
-.base{display:flex;flex-direction:column;align-items:center}
+.layout{position:relative}
+.scene{position:relative;background-color:var(--tile);background-image:radial-gradient(110% 90% at 8% -20%,var(--sun),transparent 62%),linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);background-size:auto,56px 56px,56px 56px;background-position:0 0,-1px -1px,-1px -1px;padding-block:clamp(30px,4vw,52px)}
+.shelf{--bh:400px;display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:40px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;flex:1 0 auto;min-width:132px;padding-top:8px}
+.bcard{flex-grow:0}
+.bcard .art{margin-right:14px}
 .plank{position:relative;align-self:stretch;height:18px;background:repeating-linear-gradient(90deg,rgba(90,50,10,.07) 0 1px,transparent 1px 41px),linear-gradient(var(--oak1) 0 5px,var(--oak2) 5px 15px,var(--oak3) 15px)}
 .plank::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--shadow),transparent);pointer-events:none}
-.pt{position:relative;margin-top:-1px;background:var(--tag);border-radius:0 0 12px 12px;padding:9px 14px 10px;text-align:center;box-shadow:0 8px 16px -8px var(--shadow);min-width:96px}
+.pt{position:relative;margin-top:-1px;background:var(--tag);border-radius:0 0 12px 12px;padding:8px 14px 9px;text-align:center;box-shadow:0 8px 16px -8px var(--shadow);min-width:100px;height:68px}
 .amt{font:700 22px/1.15 Unbounded,sans-serif;white-space:nowrap;cursor:text;touch-action:manipulation;border-radius:6px}
 .amt small{font:500 15px "Golos Text",sans-serif;color:var(--mute)}
+.amtrow{display:flex;align-items:center;justify-content:center;gap:8px}
+.dot{position:relative;flex:none;width:18px;height:18px;min-height:0;padding:0;border-radius:50%;border:2.5px solid var(--tag);background:var(--c,#2a80e8);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.dot::after{content:"";position:absolute;inset:-12px}
+.dot:hover:not(:disabled){box-shadow:0 0 0 2px var(--glass)}
+.capl{display:inline-flex;align-items:center;gap:4px;font-size:13px;line-height:1.3;color:var(--mute);white-space:nowrap;cursor:pointer;touch-action:manipulation;border:1px dashed var(--glass);border-radius:999px;padding:1px 8px;margin-top:3px;transition:background .15s,border-color .15s;-webkit-user-select:none;user-select:none}
+.capl:hover{background:var(--sel);border-style:solid}
+.capl .ic{width:11px;height:11px;flex:none}
+.capl.ed{cursor:text;background:var(--sel);border-style:solid}
+.capl.ed .ic{display:none}
+.capl.full{color:var(--water);font-weight:600;border-color:var(--water)}
 .amtin{font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-bottom:2px solid var(--water);border-radius:0;padding:0;margin:0;text-align:center;outline:none;min-width:2ch}
 .capt{display:block;font-size:13px;color:var(--mute);line-height:1.2}
 .mob{display:none}
 .big{font:700 28px/1.15 Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--water)}
 .big.empty{color:var(--coral)}
-.tw{position:relative;width:min(100%,138px);margin-bottom:18px;transform:rotate(-2deg);filter:drop-shadow(0 1px 1.5px rgba(60,40,0,.22))}
+.tw{position:relative;width:124px;max-width:100%;margin-bottom:14px;transform:rotate(-2deg);filter:drop-shadow(0 1px 1.5px rgba(60,40,0,.22))}
 .card:nth-child(odd) .tw{transform:rotate(1.6deg)}
 .tw::before{content:"";position:absolute;inset:0;background:var(--tape);clip-path:polygon(0 10%,3% 0,97% 0,100% 12%,98% 32%,100% 52%,97% 72%,100% 90%,96% 100%,4% 100%,0 88%,2% 66%,0 46%,3% 26%)}
-.tag{position:relative;font:700 26px/1.05 Caveat,cursive;color:#2b2716;background:transparent;border:0;width:100%;text-align:center;padding:8px 10px 6px}
+.tag{position:relative;font:700 25px/1.05 Caveat,cursive;color:#2b2716;background:transparent;border:0;width:100%;text-align:center;padding:8px 10px 6px}
 .tag::placeholder{color:#8f835c}
 .tag:focus-visible{outline:2px dashed #2b2716;outline-offset:-5px}
 .del{position:absolute;top:-15px;right:-14px;width:30px;min-height:30px;padding:0;border-radius:50%;font-size:17px;color:var(--mute);background:var(--bg);border:1.5px solid var(--line);opacity:0;transition:opacity .15s}
 .card:hover .del,.card:focus-within .del{opacity:1}
 .del:hover:not(:disabled){color:var(--coral);border-color:var(--coral)}
 @media(hover:none){.del{opacity:.85}}
-.cup{display:block;width:min(125px,100%);height:auto;touch-action:pan-y;-webkit-touch-callout:none;cursor:ns-resize;overflow:visible;user-select:none;-webkit-user-select:none}
-.bcard .top svg{display:block;width:100%;max-width:210px;height:auto}
+.art{display:block;overflow:visible;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:grab;margin-bottom:-2px;transition:opacity .2s,filter .2s}
+.bcard .art{width:calc(var(--bh)*250/340);height:var(--bh)}
+.card.lifted .art{opacity:.22}
+.card.pour-over .art{filter:drop-shadow(0 0 10px light-dark(rgba(26,111,230,.6),rgba(108,192,255,.55)))}
+.card.new .art{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:translateY(-14px) scale(.9);opacity:0}}
+.bcap{transition:opacity .2s}
+.bcard.pour-over .bcap,.bcard.lifted .bcap{opacity:0}
+.v-cap{transition:opacity .2s}
+.card.pour-over .v-cap{opacity:0}
+.pour-ghost .bcap,.pour-ghost .ticks,.pour-ghost .v-cap{display:none}
 .ol{fill:none;stroke:var(--glass);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.rim{fill:none;stroke:var(--glass);stroke-width:1.4;vector-effect:non-scaling-stroke}
-.nk{fill:var(--tint);stroke:var(--glass);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.hd{fill:none;stroke:var(--glass);stroke-width:7;stroke-linecap:round}
-.hd2{fill:none;stroke:var(--g1);stroke-width:2.4;stroke-linecap:round}
+.hd{fill:none;stroke:var(--glass);stroke-width:5;stroke-linecap:round}
 .hl{fill:none;stroke:var(--g1);stroke-width:5;stroke-linecap:round}
 .hl2{fill:none;stroke:var(--g1);stroke-width:2;stroke-linecap:round;opacity:.75}
 .tk{stroke:var(--glass);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .rg{fill:none;stroke:var(--glass);stroke-width:1.2;opacity:.55;vector-effect:non-scaling-stroke}
 .rgl{fill:none;stroke:var(--g1);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .tl{font:500 18px "Golos Text",sans-serif;fill:var(--mute)}
-.bub circle{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2}
+.bub circle{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .lvl{transition:transform .45s cubic-bezier(.3,.7,.3,1)}
-.drag .lvl{transition-duration:.06s}
+.pouring .lvl{transition:none}
 .wv{animation:drift 2.6s linear infinite}
 @keyframes drift{to{transform:translateX(50px)}}
+/* panel */
+.panel{position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(380px,92vw);display:flex;flex-direction:column;background:var(--bg);box-shadow:-24px 0 48px -24px rgba(0,0,0,.4);transform:translateX(104%);visibility:hidden;transition:transform .3s cubic-bezier(.3,.7,.3,1),visibility 0s .3s}
+.pan-open .panel{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.scrim{position:fixed;inset:0;z-index:29;background:rgba(5,15,25,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+.pan-open .scrim{opacity:1;pointer-events:auto}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 12px 22px;padding-top:max(14px,env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+.ph h2{font:700 20px/1.1 Unbounded,sans-serif;letter-spacing:-.01em;margin:0}
+.x{width:44px;padding:0;font-size:22px;flex:none}
+.pb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 22px max(28px,env(safe-area-inset-bottom,0px))}
+.pl{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:18px 0 9px}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vopt{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:0;height:auto;padding:8px 2px 9px;border-radius:14px;background:var(--tile);font-weight:400;line-height:1.2;text-align:center}
+.vopt[aria-checked=true]{border-color:#1a6fe6;background:var(--sel);box-shadow:inset 0 0 0 1px #1a6fe6}
+.vth{display:flex;align-items:flex-end;justify-content:center;height:54px;width:100%;margin-bottom:5px}
+.vth svg{display:block;max-width:56px;max-height:52px;width:auto;height:auto;overflow:visible}
+.vopt b{font:600 14px/1.2 "Golos Text",sans-serif}
+.vopt span{font-size:13px;color:var(--mute)}
+.caprow{display:flex;gap:8px;align-items:center}
+.capin{flex:1;font:600 20px Unbounded,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--glass);border-radius:14px;min-height:50px;padding:4px 14px;width:100%}
+.unit{display:flex;flex:none;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.unit button{min-height:40px;border:0;padding:0 14px;background:transparent}
+.unit button[aria-pressed=true]{background:#1a6fe6;color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:36px;padding:0 12px;font-size:14px}
+.chip[aria-pressed=true]{border-color:#1a6fe6;color:light-dark(#1a6fe6,#8cc8ff);background:var(--sel)}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.4}
+.txt{width:100%;font:500 16px "Golos Text",sans-serif;color:var(--ink);background:var(--bg);min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+.txt:focus,.capin:focus{border-color:#1a6fe6;outline:none}
+.wide{width:100%;margin-top:18px;min-height:52px;font-size:16px}
+.pnote{font-size:13px;color:var(--mute);margin:8px 0 0;text-align:center}
+.sep{height:1px;background:var(--line);margin:24px 0 4px}
+.pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.sw{position:relative;display:grid;place-items:center;min-height:0;height:auto;aspect-ratio:1;padding:0;border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer}
+.sw:hover:not(:disabled){border-color:var(--line)}
+.sw i{width:76%;height:76%;border-radius:50%;background:linear-gradient(160deg,var(--c1),var(--c2) 50%,var(--c3));box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.35);pointer-events:none}
+.sw[aria-checked=true]{border-color:#1a6fe6}
+.sw.cust i{background:conic-gradient(#ff5a5a,#ffd84a,#5fe07a,#4ad8ff,#5a6dff,#d05aff,#ff5a5a);display:grid;place-items:center}
+.sw.cust i b{width:42%;height:42%;border-radius:50%;background:var(--cc,#fff);box-shadow:0 0 0 2px #fff}
+.sw.cust input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.pop{position:absolute;z-index:40;width:272px;padding:12px 12px 10px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 44px -14px rgba(0,0,0,.38)}
+.pop[hidden]{display:none}
+.pop p{margin:0 4px 8px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.how{font-size:14px;color:var(--mute);line-height:1.5;margin:14px 0 0}
+.how b{color:var(--ink);font-weight:600}
+.tab{display:none}
+@media(min-width:1100px){
+.layout{display:flex;align-items:stretch}
+.layout>.scene{flex:1}
+.panel{position:sticky;top:0;height:100vh;height:100dvh;width:350px;flex:none;display:none;transform:none;visibility:visible;transition:none;box-shadow:none;border-left:1px solid var(--line);z-index:2}
+.pan-open .panel{display:flex}
+.scrim{display:none}
+.tab{display:flex;align-items:center;gap:10px;position:fixed;right:0;top:50%;z-index:10;transform:translateY(-50%);writing-mode:vertical-rl;min-height:0;padding:18px 10px;border-radius:14px 0 0 14px;border-right:0;font-weight:600;box-shadow:-8px 0 20px -10px var(--shadow)}
+.pan-open .tab{display:none}
+}
+/* summary */
 .sum{background:var(--band);color:#fff;padding-block:clamp(30px,4vw,56px)}
 .sum h2{font:700 clamp(24px,3vw,32px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
 .sumgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,64px);align-items:start}
@@ -85,37 +172,49 @@ button.pri:hover:not(:disabled){background:#155cc2;border-color:#155cc2}
 .tube{position:relative;display:flex;height:62px;padding:5px;border-radius:31px;border:2px solid rgba(255,255,255,.42);background:rgba(255,255,255,.06)}
 .tube::after{content:"";position:absolute;left:24px;right:24px;top:10px;height:9px;border-radius:9px;background:rgba(255,255,255,.3);pointer-events:none}
 .segs{display:flex;flex:1;border-radius:26px;overflow:hidden}
-.seg{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#06325f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;border-right:2px solid var(--band);transition:flex-basis .45s}
+.seg{border-right:2px solid var(--band);transition:flex-basis .45s}
 .seg:last-child{border-right:0}
-.seg.rest{color:#fff;background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px)}
+.seg.rest{background:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px)}
+.pouring .seg{transition:none}
 .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 28px;margin:18px 0 0;padding:0;list-style:none}
 .legend li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 .legend i{flex:none;width:14px;height:14px;border-radius:4px}
 .legend .h{background:repeating-linear-gradient(45deg,rgba(255,255,255,.8) 0 3px,transparent 3px 6px);outline:1px solid rgba(255,255,255,.6)}
 .legend b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .legend span{white-space:nowrap;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}
-.toast{position:fixed;left:50%;bottom:20px;z-index:5;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#0d1d28;color:#fff;border:1px solid rgba(255,255,255,.14);padding:12px 18px;border-radius:14px;font-size:15px;width:max-content;max-width:min(92vw,520px);box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
+.toast{position:fixed;left:50%;bottom:20px;z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#0d1d28;color:#fff;border:1px solid rgba(255,255,255,.14);padding:12px 18px;border-radius:14px;font-size:15px;width:max-content;max-width:min(92vw,520px);box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.wv{animation:none}.lvl,.seg,.toast{transition:none}}
-@media(max-width:900px){.sumgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.wv{animation:none}.lvl,.seg,.toast,.panel{transition:none}.card.new .art{animation:none}}
+@media(max-width:1099px){.shelf{--bh:350px}}
+@media(max-width:900px){.sumgrid{grid-template-columns:minmax(0,1fr)}#undo .ic2,#drain .ic2{display:none}}
 @media(max-width:600px){
-.topbar{padding-block:12px}
-.tb{gap:10px}
-.stat{display:none}
-.vol{order:1}
-#addb{order:2;margin-left:auto;padding:0 16px}
+.mh{gap:16px}
+.sig{font-size:20px;margin-bottom:10px}
+.stat{font-size:15px}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
+.tb>*{width:100%}
+#panelb{order:1}
+#undo{order:2}
+#drain{order:3}
+.mast button{padding:0 10px}
+#undo .ic2,#drain .ic2{display:none}
+.vol{gap:6px;padding-left:12px;justify-content:space-between}
+.vol input{width:3.4em}
+#panelb{order:2;margin-left:auto;padding:0 16px}
 .sp{order:3;flex:1 1 100%;height:0}
 #undo,#drain{order:4;flex:1 1 0;padding:0 10px}
 .scene{background-size:auto,44px 44px,44px 44px;padding-block:24px 30px}
-.shelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
-.bcard{grid-column:span 2}
-.top{padding:0 4px}
-.tw{margin-bottom:12px}
+.shelf{--bh:250px;row-gap:28px}
+.card{min-width:104px;padding-top:6px}
+.bcard .art{margin-right:8px}
+.tw{width:100px;margin-bottom:10px}
 .tag{font-size:20px;padding:6px 6px 4px}
 .del{top:-12px;right:-8px}
-.pt{padding:7px 8px 8px;min-width:0;border-radius:0 0 10px 10px}
+.pt{padding:6px 8px 7px;min-width:0;border-radius:0 0 10px 10px;height:56px}
+.bcard .pt .capt:first-child{display:none}
 .amt{font-size:17px}
 .amt small{font-size:13px}
+.capl{font-size:12px;padding:1px 7px;margin-top:2px}
 .big{font-size:22px}
 .mob{display:block}
 .legend{gap:0}
@@ -123,218 +222,1440 @@ button.pri:hover:not(:disabled){background:#155cc2;border-color:#155cc2}
 }
 .err{margin:0 0 20px;padding:12px 16px;border-radius:12px;background:#fff1ee;color:#8a1f0e;font-size:15px;max-width:640px}
 </style>
+<style>
+/* pour.css: styles for pour.js. Water colours: --w1 (light) --w2 (main) --w3 (deep) --wtop (surface).
+   pour.js copies them from the source .art onto the overlay svg at drag start; the values after the comma are fallbacks. */
+
+/* the thing you pick up */
+[data-pid] .art{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+/* the original stays as a faint slot while its ghost is carried */
+.lifted .art{opacity:.22;transition:opacity .15s}
+/* the vessel under the ghost */
+.pour-over .art{filter:drop-shadow(0 0 6px rgba(47,143,240,.55));filter:drop-shadow(0 0 7px color-mix(in srgb,var(--w2,#2f8ff0) 60%,transparent))}
+html.pour-dragging,html.pour-dragging *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}
+
+/* overlay: ghost and stream */
+.pour-layer{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict}
+.pour-layer[hidden]{display:none}
+.pour-layer *{pointer-events:none!important}
+.pour-stream{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.pour-lift{position:absolute;left:0;top:0;filter:drop-shadow(0 16px 14px rgba(8,28,56,.22)) drop-shadow(0 4px 4px rgba(8,28,56,.16))}
+.pour-ghost{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.pour-ghost>svg{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;opacity:1!important;filter:none!important;transform:none!important;overflow:visible}
+.pour-ghost .lvl{transition:none!important}
+
+/* stream */
+.pour-s path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pour-s-edge{stroke:var(--w3,#0b4fb8);opacity:.3}
+.pour-s-body{stroke:var(--w2,#2f8ff0)}
+.pour-s-dash{stroke:var(--w1,#a8deff);stroke-dasharray:6 16;animation:pour-flow .3s linear infinite;opacity:.95}
+@keyframes pour-flow{to{stroke-dashoffset:-66}}
+
+/* splash where the stream lands */
+.pour-splash{opacity:0;transition:opacity .15s}
+.pour-splash.pour-on{opacity:1}
+.pour-foam{fill:var(--wtop,#dff4ff);opacity:.9}
+.pour-ring{fill:none;stroke:var(--wtop,#dff4ff);stroke-width:1.3;animation:pour-ring .56s ease-out infinite}
+.pour-ring-2{animation-delay:-.28s}
+@keyframes pour-ring{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.35);opacity:0}}
+.pour-drop{fill:var(--w1,#a8deff);stroke:var(--w2,#2f8ff0);stroke-width:.4;animation:pour-drop .5s cubic-bezier(.25,.6,.45,1) infinite}
+@keyframes pour-drop{0%{transform:translate(0,0) scale(.6);opacity:0}18%{opacity:1}55%{transform:translate(calc(var(--dx) * .65),var(--dy)) scale(1);opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) * .1)) scale(.7);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .lifted .art,.pour-splash{transition:none}
+  .pour-s-dash,.pour-ring,.pour-drop{animation:none}
+  .pour-drop,.pour-ring-2{display:none}
+  .pour-ring{transform:scale(.9);opacity:.7}
+}
+</style>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('err');if(b){b.hidden=false;b.textContent='Ошибка на странице: '+(e.message||'неизвестная')+(e.lineno?' (строка '+e.lineno+')':'')}});</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb9ff"/><stop offset=".22" stop-color="#2a80e8"/><stop offset="1" stop-color="#0a4aae"/></linearGradient>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs">
+<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset=".22" style="stop-color:var(--w2)"/><stop offset="1" style="stop-color:var(--w3)"/></linearGradient>
 <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset=".16" style="stop-color:var(--g2)"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset=".9" style="stop-color:var(--g3)"/><stop offset="1" style="stop-color:var(--g1)"/></linearGradient>
 <linearGradient id="capg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5aa6ff"/><stop offset=".35" stop-color="#1a6fe6"/><stop offset="1" stop-color="#0b4fb8"/></linearGradient>
 </defs></svg>
-<header class="band topbar">
-<div class="wrap tb">
-<label class="vol" for="vol">Бутылка на <input id="vol" type="number" inputmode="decimal" min="0.5" max="1000" step="0.5" value="5"> л</label>
-<span class="stat" id="poured"></span>
-<span class="sp"></span>
-<button class="pri" id="addb">+ Ёмкость</button>
-<button id="undo">Отменить</button>
-<button id="drain">Слить всё обратно</button>
+<header class="band mast">
+<div class="wrap mh">
+<div class="ttl">
+<p class="sig"><span>@mukhitkyzy_aqzhan</span></p>
+<h1>Вода по ёмкостям</h1>
+<p class="stat" id="poured"></p>
+</div>
+<div class="tb">
+<label class="vol" for="vol">Бутылка <input id="vol" type="number" inputmode="decimal" min="0.5" max="1000" step="0.5" value="5"> л</label>
+<button id="undo"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Отменить</button>
+<button id="drain"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.8a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg>Слить всё обратно</button>
+<button class="pri" id="panelb" aria-controls="panel" aria-expanded="false"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10h1.2a2.6 2.6 0 0 1 0 5.2h-1.6"/><path d="M8 3.5v2M12 3.5v2"/></svg>Посуда</button>
+</div>
 </div>
 </header>
+<div class="layout">
 <main class="band scene">
+<svg class="wave t" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V10C100 20 200 20 300 10S500 0 600 10 800 20 900 10 1100 0 1200 10V0Z"/></svg>
+<svg class="wave b" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24V14C100 4 200 4 300 14S500 24 600 14 800 4 900 14 1100 24 1200 14V24Z"/></svg>
 <div class="wrap"><p class="err" id="err" hidden></p><noscript><p class="err">Эта страница работает только с JavaScript. Откройте её в браузере, например в Safari или Chrome.</p></noscript></div>
 <div class="wrap shelf" id="shelf"></div>
 </main>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-label="Посуда">
+<div class="ph"><h2>Посуда</h2><button class="x" id="pclose" aria-label="Скрыть панель" title="Скрыть панель">×</button></div>
+<div class="pb">
+<span class="pl" id="vgl">Какая посуда</span>
+<div class="vgrid" id="vgrid" role="radiogroup" aria-labelledby="vgl"></div>
+<label class="pl" for="capv">Объём</label>
+<div class="caprow"><input class="capin" id="capv" inputmode="decimal" autocomplete="off"><div class="unit" id="unit"><button data-u="l" aria-pressed="true">л</button><button data-u="ml" aria-pressed="false">мл</button></div></div>
+<div class="chips" id="chips"></div>
+<p class="hint">Больше этого объёма в посуду не нальётся.</p>
+<span class="pl" id="npl">Цвет воды</span>
+<div class="pal" id="npal" role="radiogroup" aria-labelledby="npl"></div>
+<label class="pl" for="newname">Подпись</label>
+<input class="txt" id="newname" maxlength="20" placeholder="Например, Семья" autocomplete="off">
+<button class="pri wide" id="addv">Поставить на полку</button>
+<p class="pnote" id="pnote"></p>
+</div>
+</aside>
+</div>
+<button class="tab" id="ptab" aria-controls="panel" aria-expanded="false">Посуда</button>
 <section class="band sum">
 <div class="wrap sumgrid">
 <div class="notes"><h2>Куда ушла вода</h2><div id="ins"></div></div>
 <div><div class="tube"><div class="segs" id="bar"></div></div><ul class="legend" id="leg"></ul></div>
 </div>
 </section>
+<div class="pop" id="pop" role="dialog" aria-label="Цвет воды" hidden></div>
 <div class="toast" id="msg" role="status" aria-live="polite"></div>
 <script>
+/* Vessel art for «Вода по ёмкостям».
+   One unit scale for everything: the 250×340 water bottle. Every viewBox is tight
+   around its own art (≈4 units margin, floor line 5 units above the bottom edge).
+   Bodies are a translucent material tint over the water; rims, handles, spouts,
+   lids, stoppers, feet, seams and narrow bands are solid. Ornament is an original
+   simplified қошқар мүйіз (ram's-horn) scroll. */
+
+const VESSEL_CSS = `
+:root{
+--v-cu1:light-dark(#f7c493,#f4b882);--v-cu2:light-dark(#c8713a,#d07a40);--v-cu3:light-dark(#7f3d18,#8f4a22);--v-cuo:light-dark(#5a280c,#f2ad76);--v-cui:light-dark(rgba(186,92,34,.62),rgba(214,126,64,.34));
+--v-le1:light-dark(#e4ab68,#d69e60);--v-le2:light-dark(#a9692e,#b07238);--v-le3:light-dark(#6a3a13,#73441f);--v-leo:light-dark(#43230b,#e4b483);--v-lei:light-dark(rgba(152,84,28,.6),rgba(204,140,78,.32));--v-th:light-dark(#fff0d4,#f6e3bf);
+--v-wd1:light-dark(#ecc28d,#e2b47e);--v-wd2:light-dark(#b98242,#b67e42);--v-wd3:light-dark(#704621,#7c5128);--v-wdo:light-dark(#55330f,#ecc28f);--v-wdi:light-dark(rgba(176,114,50,.55),rgba(220,166,104,.28));
+--v-po1:light-dark(#ffffff,#f4f8fc);--v-po2:light-dark(#c3ced9,#a9b9c8);--v-poo:light-dark(#8297ac,#c6d5e2);--v-poi:light-dark(rgba(150,164,182,.5),rgba(214,226,238,.36));
+--v-co:light-dark(#1f52b8,#5a8df0);--v-co2:light-dark(#163d8e,#3b6fd6);--v-au:light-dark(#c39028,#e8be5c);
+--v-cap1:#5aa6ff;--v-cap2:#1a6fe6;--v-cap3:#0b4fb8;
+--v-hl:light-dark(rgba(255,249,236,.95),rgba(255,238,214,.55))}
+.v-cu{--vo:var(--v-cuo);--vm:var(--v-cu2);--vd:var(--v-cu3);--vl:var(--v-cu1);--vi:var(--v-cui)}
+.v-le{--vo:var(--v-leo);--vm:var(--v-le2);--vd:var(--v-le3);--vl:var(--v-le1);--vi:var(--v-lei)}
+.v-wd{--vo:var(--v-wdo);--vm:var(--v-wd2);--vd:var(--v-wd3);--vl:var(--v-wd1);--vi:var(--v-wdi)}
+.v-po{--vo:var(--v-poo);--vm:var(--v-po2);--vd:var(--v-co);--vl:var(--v-po1);--vi:var(--v-poi)}
+.v-gl{--vo:var(--glass)}
+.v-sh{fill:var(--shadow)}
+.v-in{fill:var(--vi)}
+.v-ol{fill:none;stroke:var(--vo);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.v-so{stroke:var(--vo);stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.v-ln{fill:none;stroke:var(--vo);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.6}
+.v-hl{fill:none;stroke:var(--v-hl);stroke-width:4;stroke-linecap:round;opacity:.6}
+.v-hl2{fill:none;stroke:var(--v-hl);stroke-width:1.6;stroke-linecap:round;opacity:.75}
+.v-st{fill:none;stroke:var(--v-th);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:2.2 2}
+.v-sg{fill:none;stroke:var(--vd);stroke-width:1.5;stroke-linecap:round;opacity:.75}
+.v-welt{fill:none;stroke:var(--vm);stroke-width:6;opacity:.5}
+.v-hd0{fill:none;stroke:var(--vo);stroke-width:7.4;stroke-linecap:round;stroke-linejoin:round}
+.v-hd1{fill:none;stroke:var(--vm);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.v-hd2{fill:none;stroke:var(--vl);stroke-width:1.5;stroke-linecap:round;opacity:.9}
+.v-rope{fill:none;stroke:var(--vl);stroke-width:3;stroke-linecap:butt;stroke-dasharray:2.2 1.4}
+.v-eng{fill:none;stroke:var(--vl);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.v-emd{fill:none;stroke:var(--vd);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.v-eml{fill:none;stroke:var(--vl);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.v-co{fill:none;stroke:var(--v-co);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.v-au{fill:none;stroke:var(--v-au);stroke-width:1;stroke-linecap:round}
+.v-aud{fill:var(--v-au)}
+.v-gol{fill:none;stroke:var(--glass);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.v-grim{fill:none;stroke:var(--glass);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.v-grg{fill:none;stroke:var(--glass);stroke-width:1.2;opacity:.55;vector-effect:non-scaling-stroke}
+.v-grgl{fill:none;stroke:var(--g1);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.v-ghl{fill:none;stroke:var(--g1);stroke-width:4.5;stroke-linecap:round}
+.v-ghl2{fill:none;stroke:var(--g1);stroke-width:2;stroke-linecap:round;opacity:.75}
+`;
+
+const VESSEL_DEFS = (() => {
+  const st = (o, c, a) => `<stop offset="${o}" style="stop-color:var(--${c})${a == null ? '' : ';stop-opacity:' + a}"/>`;
+  const lin = (id, s, v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}">${s.map(a => st(...a)).join('')}</linearGradient>`;
+  const rad = (id, s, at) => `<radialGradient id="${id}" ${at}>${s.map(a => st(...a)).join('')}</radialGradient>`;
+  return [
+    lin('vg-cu-b', [[0, 'v-cu3', .72], [.12, 'v-cu2', .46], [.36, 'v-cu2', .24], [.52, 'v-cu1', .2], [.8, 'v-cu2', .32], [.94, 'v-cu3', .5], [1, 'v-cu3', .74]]),
+    lin('vg-cu-s', [[0, 'v-cu3'], [.22, 'v-cu2'], [.42, 'v-cu1'], [.68, 'v-cu2'], [1, 'v-cu3']]),
+    rad('vg-le-r', [[0, 'v-le2', .2], [.6, 'v-le2', .27], [.84, 'v-le2', .44], [1, 'v-le3', .74]], 'cx=".46" cy=".42" r=".6"'),
+    lin('vg-le-s', [[0, 'v-le3'], [.3, 'v-le2'], [.5, 'v-le1'], [.75, 'v-le2'], [1, 'v-le3']]),
+    lin('vg-wd-s', [[0, 'v-wd3'], [.25, 'v-wd2'], [.45, 'v-wd1'], [.72, 'v-wd2'], [1, 'v-wd3']]),
+    lin('vg-po-b', [[0, 'v-po2', .9], [.07, 'v-po1', .78], [.22, 'v-po1', .4], [.48, 'v-po1', .24], [.78, 'v-po1', .32], [.93, 'v-po2', .62], [1, 'v-po2', .9]]),
+    lin('vg-po-s', [[0, 'v-po2'], [.3, 'v-po1'], [.7, 'v-po1'], [1, 'v-po2']]),
+    lin('vg-co-s', [[0, 'v-co2'], [.35, 'v-co'], [.65, 'v-co'], [1, 'v-co2']]),
+    lin('vg-cap', [[0, 'v-cap1'], [.35, 'v-cap2'], [1, 'v-cap3']]),
+    lin('vg-gl', [[0, 'g1'], [.16, 'g2'], [.7, 'g2', 0], [.9, 'g3'], [1, 'g1']])
+  ].join('');
+})();
+
+const VESSELS = (() => {
+  const R = v => Math.round(v * 100) / 100;
+  // map every coordinate pair of an absolute M/L/C/Q path (no arcs)
+  const tp = (d, f) => d.replace(/(-?\d*\.?\d+)\s+(-?\d*\.?\d+)/g, (_, a, b) => f(+a, +b).map(R).join(' '));
+  const sh = (d, dx, dy = 0) => tp(d, (x, y) => [x + dx, y + dy]);
+  const rot = (d, x0, y0, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return tp(d, (x, y) => [x0 + x * c - y * s, y0 + x * s + y * c]); };
+  const scl = (d, x0, y0, sx, sy) => tp(d, (x, y) => [x0 + (x - x0) * sx, y0 + (y - y0) * sy]);
+  // қошқар мүйіз: a stem with two horns that rise, roll outwards and curl in
+  const HORN = 'M0 5.5L0 0C0 -4 3 -6.5 6.5 -6C10 -5.5 11 -1.5 8.5 .8C6.5 2.5 4.2 .4 5.4 -1.6C6.2 -2.9 8 -2.2 7.6 -.8M0 0C0 -4 -3 -6.5 -6.5 -6C-10 -5.5 -11 -1.5 -8.5 .8C-6.5 2.5 -4.2 .4 -5.4 -1.6C-6.2 -2.9 -8 -2.2 -7.6 -.8M-3 6Q0 3.2 3 6';
+  const horn = (x, y, s, kx = 1, fy = 1) => tp(HORN, (u, v) => [x + u * s * kx, y + v * s * fy]);
+  const arcPts = (cx, cy, rx, ry, a0, a1, n) => Array.from({ length: n }, (_, i) => {
+    const t = (a0 + (a1 - a0) * i / (n - 1)) * Math.PI / 180;
+    return [cx + rx * Math.cos(t), cy + ry * Math.sin(t), Math.sin(t)];
+  });
+  const hornRow = (cx, cy, rx, ry, s, a0, a1, n) => arcPts(cx, cy, rx, ry, a0, a1, n).map(([x, y, k]) => horn(x, y, s, k)).join('');
+  const dotRow = (cx, cy, rx, ry, r, a0, a1, n) => arcPts(cx, cy, rx, ry, a0, a1, n)
+    .map(([x, y, k]) => `M${R(x - r * k)} ${R(y)}a${R(r * k)} ${r} 0 1 0 ${R(2 * r * k)} 0a${R(r * k)} ${r} 0 1 0 ${R(-2 * r * k)} 0`).join('');
+  const P = (d, c, x = '') => `<path d="${d}"${c ? ` class="${c}"` : ''}${x}/>`;
+  const emb = d => P(d, 'v-emd', ' transform="translate(.55 .65)"') + P(d, 'v-eml');   // embossed / raised
+  const carve = d => P(d, 'v-eml', ' transform="translate(.4 .55)"') + P(d, 'v-emd');  // carved / cut in
+  const layered = (d, w) => P(d, 'v-hd0', w ? ` style="stroke-width:${w + 2.4}"` : '') + P(d, 'v-hd1', w ? ` style="stroke-width:${w}"` : '');
+
+  /* ---------- Құмған: copper ewer ---------- */
+  const kumgan = (() => {
+    const X = 72, K = d => sh(d, X);
+    const body = K('M15 41C13 50 10 56 10.5 62C11 70 15 76 22 82C36 94 50 112 51 136C52 156 40 167 24 170C18 171 15 172 14 175L-14 175C-15 172 -18 171 -24 170C-40 167 -52 156 -51 136C-50 112 -36 94 -22 82C-15 76 -11 70 -10.5 62C-10 56 -13 50 -15 41Z');
+    const inner = K('M11.5 44C10 51 7.5 56 7.5 62C7.5 71 12 77 19 84C33 96 47 113 48 136C49 153 39 163 23 166.5Q0 171 -23 166.5C-39 163 -49 153 -48 136C-47 113 -33 96 -19 84C-12 77 -7.5 71 -7.5 62C-7.5 56 -10 51 -11.5 44Z');
+    const band = K('M-46.5 155.7Q0 166 46.5 155.7C41.8 163.5 33.6 168.2 24 170C18 171 15 172 14 175L-14 175C-15 172 -18 171 -24 170C-33.6 168.2 -41.8 163.5 -46.5 155.7Z');
+    const neckRing = K('M-10.8 64Q0 66.5 10.8 64L11.6 68.5Q0 71 -11.6 68.5Z');
+    const foot = K('M-15 172L15 172L14 178C15 183.5 24 187 30 188.5Q33.5 189.5 32.5 191.5Q0 195.5 -32.5 191.5Q-33.5 189.5 -30 188.5C-24 187 -15 183.5 -14 178Z');
+    const spout = K('M46 123C60 119 70 111 76 96C82 80 86 62 96 50C100 45 104 42.5 108 40.5L110.5 44.5C105 47 101.5 52 98.5 58C92 72 90 92 86 110C82 130 68 146 48 151Z');
+    const collar = K('M53.9 120.1Q60.5 134 56.6 148L59.3 146.7Q63.5 133 56.5 118.8Z');
+    const sring = K('M77.7 91.4L78.9 87.8L90.1 88.8L89.1 93.6Z');
+    const handle = K('M-16 45C-27 31 -52 24 -61 44C-68 60 -64 94 -49 116C-45.5 121 -40 120 -40.5 115.5');
+    const thumb = K('M-35 32.5C-35.5 26.5 -29 25 -28 28.5C-27.4 31 -30 32 -31 30.3');
+    const lidRim = K('M-21 35.5L21 35.5Q23 35.5 23 37.5L23 40Q23 42 21 42L-21 42Q-23 42 -23 40L-23 37.5Q-23 35.5 -21 35.5Z');
+    const dome = K('M-18 36C-19.5 29 -14 23.5 -7 21C-3.5 19.8 -2 18.5 -1.5 16.5L1.5 16.5C2 18.5 3.5 19.8 7 21C14 23.5 19.5 29 18 36Z');
+    const finial = K('M0 3.5C3.4 6.5 4.2 10.5 0 13.5C-4.2 10.5 -3.4 6.5 0 3.5Z');
+    const stem = K('M-1.6 17L-1.2 13L1.2 13L1.6 17Z');
+    const bandOrn = horn(X - 24, 164.6, .42) + horn(X, 168, .48) + horn(X + 24, 164.6, .42);
+    return {
+      kk: 'Құмған', ru: 'кумган', note: 'медный кувшин с носиком',
+      vb: [187, 198], inner, top: 58, bottom: 168.5,
+      back: `<g class="v-cu"><ellipse class="v-sh" cx="${X}" cy="193.6" rx="44" ry="3.6"/>${P(inner, 'v-in')}</g>`,
+      front: `<g class="v-cu">${P(body, '', ' fill="url(#vg-cu-b)"')}`
+        + P(K('M-21 81.5Q0 87.5 21 81.5'), 'v-ln')
+        + P(neckRing, 'v-so', ' fill="url(#vg-cu-s)"')
+        + P(band, 'v-so', ' fill="url(#vg-cu-s)"') + P(bandOrn, 'v-eng')
+        + P(body, 'v-ol')
+        + P(K('M-39 102C-45.5 116 -47 132 -43.5 148'), 'v-hl') + P(K('M40 106C44 114 46 124 46 134'), 'v-hl2') + P(K('M-7.5 46Q-6.8 54 -6.8 60'), 'v-hl2')
+        + P(foot, 'v-so', ' fill="url(#vg-cu-s)"') + P(K('M-30 188.5Q0 192 30 188.5'), 'v-hl2')
+        + P(spout, 'v-so', ' fill="url(#vg-cu-s)"') + P(collar, 'v-so', ' fill="var(--v-cu3)"') + P(sring, 'v-so', ' fill="var(--v-cu3)"')
+        + P(K('M58 120C66 115 72 107 78.4 93.5M80.5 85C84 75 88 64 96.5 53.5'), 'v-hl2')
+        + layered(handle) + layered(thumb, 2.6) + P(handle, 'v-hd2', ' transform="translate(-.9 -.7)"')
+        + '<g class="v-cap">' + P(lidRim, 'v-so', ' fill="url(#vg-cu-s)"') + P(K('M-21 38.8L21 38.8'), 'v-eng')
+        + P(dome, 'v-so', ' fill="url(#vg-cu-s)"') + P(horn(X, 29.6, .5), 'v-eng')
+        + P(stem, 'v-so', ' fill="var(--v-cu3)"') + P(finial, 'v-so', ' fill="url(#vg-cu-s)"')
+        + P(K('M-13 31.5Q-12.5 26 -6.5 23.2'), 'v-hl2') + P(K('M-1.4 6.5Q-2.4 9 -1.4 11'), 'v-hl2') + '</g>'
+        + '</g>',
+      spout: [181.5, 42], mouth: [61.5, 82.5, 42], def: 2
+    };
+  })();
+
+  /* ---------- Торсық: leather flask (drawn about x = 70, shifted 3 left to keep the margins tight) ---------- */
+  const torsyk = (() => {
+    const T = d => sh(d, -3), C = 67;
+    const body = T('M61.5 29C62 35 61.5 40 58 44.5C31 46 8 63 8 98C8 133 28 154 52 154L88 154C112 154 132 133 132 98C132 63 109 46 82 44.5C78.5 40 78 35 78.5 29Z');
+    const edge = T('M58 44.5C31 46 8 63 8 98C8 133 28 154 52 154L88 154C112 154 132 133 132 98C132 63 109 46 82 44.5');
+    const inner = T('M64.5 31C65 37 64.5 42 61 47.5C34 50 12 66 12 98C12 130 30 150 53 150L87 150C110 150 128 130 128 98C128 66 106 50 79 47.5C75.5 42 75 37 75.5 31Z');
+    const welt = scl(edge, C, 99.5, .9516, .9455), groove = scl(edge, C, 99.5, .9, .887);
+    const tab = 'M-4.5 6L-4 -3Q0 -5 4 -3L4.5 6Q0 8 -4.5 6Z', arch = 'M-3 -3.2C-3.6 -12.5 3.6 -12.5 3 -3.2', tst = 'M-2.6 3.6L2.6 3.6';
+    const loop = (x, y, a) => P(rot(tab, x, y, a), 'v-so', ' fill="url(#vg-le-s)"') + P(rot(tst, x, y, a), 'v-st') + layered(rot(arch, x, y, a), 2.4);
+    const cord = T('M11.4 53C17 17 123 17 128.6 53');
+    return {
+      kk: 'Торсық', ru: 'торсык', note: 'кожаная походная фляга',
+      vb: [134, 159], inner, top: 34, bottom: 150,
+      back: `<g class="v-le"><ellipse class="v-sh" cx="${C}" cy="154.6" rx="54" ry="3.6"/>${layered(cord, 2.2)}${P(cord, 'v-rope', ' style="stroke-width:2.2"')}${P(inner, 'v-in')}</g>`,
+      front: `<g class="v-le">${P(body, '', ' fill="url(#vg-le-r)"')}`
+        + P(welt, 'v-welt') + P(groove, 'v-sg') + P(welt, 'v-st')
+        + emb(horn(C, 69, 1.45)) + emb(horn(C, 138.5, 1.05, 1, -1))
+        + P(body, 'v-ol')
+        + P(T('M21 82C17 96 17.5 114 23 128'), 'v-hl') + P(T('M34 57Q26 62 22 70'), 'v-hl2')
+        + loop(16, 60, -48) + loop(118, 60, 48)
+        + P(T('M56.5 40.5Q70 43 83.5 40.5L85 47Q70 50 55 47Z'), 'v-so', ' fill="url(#vg-le-s)"') + P(T('M57 44Q70 46.6 83.5 44'), 'v-st')
+        + P(T('M58 24Q70 22.5 82 24L82.2 29.2Q70 30.8 57.8 29.2Z'), 'v-so', ' fill="url(#vg-le-s)"')
+        + '<g class="v-cap">' + P(T('M62.5 24.5L61.8 14.8Q61.8 11 65.5 10.6L74.5 10.6Q78.2 11 78.2 14.8L77.5 24.5Z'), 'v-so', ' fill="url(#vg-wd-s)"')
+        + P(T('M66 13.5L66.4 23M70.5 12.5L70.5 23.5M74.2 14L73.8 22'), 'v-ln')
+        + P(T('M66 11C65.5 6.5 67.5 4 70 4C72.5 4 74.5 6.5 74 11Z'), 'v-so', ' fill="url(#vg-wd-s)"') + '</g>'
+        + '</g>',
+      spout: [79.2, 25.5], mouth: [59, 75, 24], def: 1.5
+    };
+  })();
+
+  /* ---------- Кесе: porcelain tea bowl ---------- */
+  const kese = (() => {
+    const body = 'M4 10A46 6 0 0 0 96 10C96.5 27 85 42 68 47.5Q50 50.5 32 47.5C15 42 3.5 27 4 10Z';
+    const inner = 'M6.8 10A43.2 5 0 0 1 93.2 10C93.2 25 83 39 66.5 44Q50 47 33.5 44C17 39 6.8 25 6.8 10Z';
+    const rimF = 'M4 10A46 6 0 0 0 96 10L93.2 10A43.2 5 0 0 1 6.8 10Z', rimB = 'M4 10A46 6 0 0 1 96 10L93.2 10A43.2 5 0 0 0 6.8 10Z';
+    const stripe = 'M4 10A46 6 0 0 0 96 10L95.85 12.6A45.85 6.2 0 0 1 4.15 12.6Z';
+    const foot = 'M34 46L33 54A17 3 0 0 0 67 54L66 46Z';
+    return {
+      kk: 'Кесе', ru: 'кесе', note: 'фарфоровая пиала для чая',
+      vb: [100, 62], inner, top: 8, bottom: 45.5,
+      back: `<g class="v-po"><ellipse class="v-sh" cx="50" cy="57.4" rx="27" ry="2.8"/>${P(inner, 'v-in')}${P('M9 11.5A41 4.4 0 0 1 91 11.5', 'v-co', ' style="stroke-width:1.4"')}${P(rimB, 'v-so', ' fill="url(#vg-po-s)"')}${P('M4 10A46 6 0 0 1 96 10', 'v-au')}</g>`,
+      front: `<g class="v-po">${P(foot, 'v-so', ' fill="url(#vg-po-s)"')}${P('M33.6 50A16.4 2.8 0 0 0 66.4 50', 'v-co')}`
+        + P(body, '', ' fill="url(#vg-po-b)"')
+        + P(stripe, '', ' fill="url(#vg-co-s)"') + P(hornRow(50, 15.3, 45.3, 6.3, .3, 22, 158, 9), 'v-co', ' style="stroke-width:.9"')
+        + P(dotRow(50, 15.3, 45.3, 6.3, .7, 30.5, 149.5, 8), 'v-aud') + P('M4.9 17.6A45.1 6.4 0 0 0 95.1 17.6', 'v-au', ' style="stroke-width:.9"')
+        + P(body, 'v-ol')
+        + P(rimF, 'v-so', ' fill="url(#vg-po-s)"') + P('M4 10A46 6 0 0 0 96 10', 'v-au')
+        + P('M9 22C12 31 18 38 26 42.5', 'v-hl') + P('M91 23C89 30 85 35 80 39', 'v-hl2')
+        + '</g>',
+      spout: [96, 9.5], mouth: [10, 90, 10], def: .25
+    };
+  })();
+
+  /* ---------- Банка: glass jar ---------- */
+  const jar = {
+    kk: 'Банка', ru: 'банка', note: 'стеклянная банка',
+    vb: [104, 149],
+    inner: 'M20.5 9L20.5 28.5C9.5 30.5 6.5 34.5 6.5 43L6.5 131Q6.5 139 15 139L89 139Q97.5 139 97.5 131L97.5 43C97.5 34.5 94.5 30.5 83.5 28.5L83.5 9Z',
+    top: 24, bottom: 139,
+    back: '<ellipse class="v-sh" cx="52" cy="144.6" rx="50" ry="3.6"/>',
+    front: '<g class="v-gl">' + P('M20.5 9L20.5 28.5C9.5 30.5 6.5 34.5 6.5 43L6.5 131Q6.5 139 15 139L89 139Q97.5 139 97.5 131L97.5 43C97.5 34.5 94.5 30.5 83.5 28.5L83.5 9Z', '', ' fill="url(#vg-gl)"')
+      + P('M4 132Q4 144 16 144L88 144Q100 144 100 132L97.5 131Q97.5 139 89 139L15 139Q6.5 139 6.5 131Z', '', ' fill="var(--g3)"')
+      + P('M18 11.5Q52 15 86 10M18 16Q52 19.5 86 14.5', 'v-grg') + P('M18 13Q52 16.5 86 11.5M18 17.5Q52 21 86 16', 'v-grgl')
+      + P('M16 26.5L88 26.5', 'v-grg')
+      + P('M18 7L18 21.5L16 22.5L16 26.5C6 28.5 4 33 4 42L4 132Q4 144 16 144L88 144Q100 144 100 132L100 42C100 33 98 28.5 88 26.5L88 22.5L86 21.5L86 7', 'v-gol')
+      + '<ellipse class="v-grim" cx="52" cy="7" rx="34" ry="2.6"/>'
+      + P('M12 46L12 128', 'v-ghl') + P('M93 52L93 118', 'v-ghl2') + P('M23 10L23 19', 'v-ghl2')
+      + '</g>',
+    spout: [86.5, 6.5], mouth: [20, 84, 7], def: 1
+  };
+
+  /* ---------- Чашка: porcelain tea cup on a saucer (handle left, pours over the right lip) ---------- */
+  const cup = (() => {
+    const body = 'M25 10A45 5.5 0 0 0 115 10C115.5 30 108 50 94 57.5Q70 61.5 46 57.5C32 50 24.5 30 25 10Z';
+    const inner = 'M27.5 10A42.5 4.6 0 0 1 112.5 10C112.5 28.5 105.5 47 92.5 54Q70 57.8 47.5 54C34.5 47 27.5 28.5 27.5 10Z';
+    const rimF = 'M25 10A45 5.5 0 0 0 115 10L112.5 10A42.5 4.6 0 0 1 27.5 10Z', rimB = 'M25 10A45 5.5 0 0 1 115 10L112.5 10A42.5 4.6 0 0 0 27.5 10Z';
+    const handle = 'M26 18C8 14 2 34 14 42C20 46 28 46 34 44';
+    const saucer = P('M12 63A58 7.5 0 0 0 128 63C127 67.5 116 70.8 100 72L100 73.4A30 2.6 0 0 1 40 73.4L40 72C24 70.8 13 67.5 12 63Z', 'v-so', ' fill="url(#vg-po-s)"')
+      + '<ellipse cx="70" cy="63" rx="58" ry="7.5" class="v-so" fill="var(--v-po1)"/>'
+      + '<ellipse cx="70" cy="63" rx="57.2" ry="7.3" class="v-au" style="stroke-width:.8"/><ellipse cx="70" cy="63" rx="52.5" ry="6.6" class="v-co" style="stroke-width:1"/>'
+      + '<ellipse cx="70" cy="64.4" rx="33" ry="4.3" class="v-ln" style="opacity:.35"/>'
+      + '<ellipse cx="70" cy="64.8" rx="25" ry="2.8" class="v-sh"/>';
+    return {
+      kk: 'Чашка', ru: 'чашка', note: 'фарфоровая чашка с блюдцем',
+      vb: [132, 81], inner, top: 8, bottom: 55.5,
+      back: `<g class="v-po"><ellipse class="v-sh" cx="70" cy="76.4" rx="44" ry="2.8"/>${saucer}${P(inner, 'v-in')}${P(rimB, 'v-so', ' fill="url(#vg-po-s)"')}${P('M25 10A45 5.5 0 0 1 115 10', 'v-au')}</g>`,
+      front: `<g class="v-po">${P('M49 57L47.5 63A22.5 2.2 0 0 0 92.5 63L91 57Z', 'v-so', ' fill="url(#vg-po-s)"')}${P('M48 61A22 2.2 0 0 0 92 61', 'v-au', ' style="stroke-width:.9"')}`
+        + P(body, '', ' fill="url(#vg-po-b)"')
+        + P('M25.2 14.6A44.8 5.8 0 0 0 114.8 14.6', 'v-co', ' style="stroke-width:1.6"') + P('M25.6 18A44.4 6 0 0 0 114.4 18', 'v-au', ' style="stroke-width:.8"')
+        + P(body, 'v-ol')
+        + P(rimF, 'v-so', ' fill="url(#vg-po-s)"') + P('M25 10A45 5.5 0 0 0 115 10', 'v-au')
+        + P(handle, 'v-hd0', ' style="stroke-width:8.4"') + P(handle, '', ' style="fill:none;stroke:var(--v-po1);stroke-width:6;stroke-linecap:round"') + P(handle, '', ' style="fill:none;stroke:var(--v-po2);stroke-width:2;stroke-linecap:round" transform="translate(.9 1.3)"')
+        + P('M30 22C33 34 38 43 45 49', 'v-hl') + P('M110 22C108 32 104 39 99 45', 'v-hl2')
+        + '</g>',
+      spout: [115, 9.5], mouth: [30, 110, 10], def: .3
+    };
+  })();
+
+  /* ---------- Рюмка: small glass on a short stem ---------- */
+  const ryumka = {
+    kk: 'Рюмка', ru: 'рюмка', note: 'рюмка на ножке',
+    vb: [52, 79],
+    inner: 'M6.8 9C6.8 24.5 13.5 39.5 21.6 43.6Q26 45.6 30.4 43.6C38.5 39.5 45.2 24.5 45.2 9Z',
+    top: 10, bottom: 44.5,
+    back: '<ellipse class="v-sh" cx="26" cy="74.4" rx="23" ry="2.6"/>',
+    front: '<g class="v-gl">' + P('M6.8 9C6.8 24.5 13.5 39.5 21.6 43.6Q26 45.6 30.4 43.6C38.5 39.5 45.2 24.5 45.2 9Z', '', ' fill="url(#vg-gl)"')
+      + P('M21 45.5C22.6 46.4 23.7 47.5 23.8 49L23.8 62C23.8 64.5 18 67 7 69.5Q4 70.3 4 71.4A22 2.6 0 0 0 48 71.4Q48 70.3 45 69.5C34 67 28.2 64.5 28.2 62L28.2 49C28.3 47.5 29.4 46.4 31 45.5Q26 47.6 21 45.5Z', '', ' fill="var(--g3)"')
+      + '<ellipse cx="26" cy="69.5" rx="19" ry="2.2" class="v-grg"/><ellipse cx="26" cy="55" rx="3.6" ry="2" class="v-grim" fill="var(--tint)"/>'
+      + P('M5 7C5 24 12 40 21 45.5C22.6 46.4 23.7 47.5 23.8 49L23.8 62C23.8 64.5 18 67 7 69.5Q4 70.3 4 71.4A22 2.6 0 0 0 48 71.4Q48 70.3 45 69.5C34 67 28.2 64.5 28.2 62L28.2 49C28.3 47.5 29.4 46.4 31 45.5C40 40 47 24 47 7', 'v-gol')
+      + '<ellipse class="v-grim" cx="26" cy="7" rx="21" ry="2.2"/>'
+      + P('M10 13C10.5 22 13 31 17.5 37.5', 'v-ghl', ' style="stroke-width:3"') + P('M43 14C42.5 20 41 25 39 29', 'v-ghl2', ' style="stroke-width:1.5"') + P('M24.8 50L24.8 61', 'v-ghl2', ' style="stroke-width:1"')
+      + '</g>',
+    spout: [47, 6.6], mouth: [9, 43, 7], def: .05
+  };
+
+  /* ---------- Бутылка: plain 1.5 l drinking bottle with a cap ---------- */
+  const butylka = {
+    kk: 'Бутылка', ru: 'бутылка', note: 'бутылка для воды',
+    vb: [72, 199],
+    inner: 'M28 23L28 36.5C28 47.5 19.5 52 13.5 58C8.5 63 6.5 68 6.5 75L6.5 181Q6.5 191.5 17 191.5L55 191.5Q65.5 191.5 65.5 181L65.5 75C65.5 68 63.5 63 58.5 58C52.5 52 44 47.5 44 36.5L44 23Z',
+    top: 34, bottom: 191.5,
+    back: '<ellipse class="v-sh" cx="36" cy="194.5" rx="34" ry="3.6"/>',
+    front: '<g class="v-gl">' + P('M28 23L28 36.5C28 47.5 19.5 52 13.5 58C8.5 63 6.5 68 6.5 75L6.5 181Q6.5 191.5 17 191.5L55 191.5Q65.5 191.5 65.5 181L65.5 75C65.5 68 63.5 63 58.5 58C52.5 52 44 47.5 44 36.5L44 23Z', '', ' fill="url(#vg-gl)"')
+      + P('M4 182Q4 194 16 194L56 194Q68 194 68 182L65.5 181Q65.5 191.5 55 191.5L17 191.5Q6.5 191.5 6.5 181Z', '', ' fill="var(--g3)"')
+      + P('M4 98Q36 104 68 98M4 136Q36 142 68 136M4 172Q36 178 68 172', 'v-grg') + P('M4 101Q36 107 68 101M4 139Q36 145 68 139M4 175Q36 181 68 175', 'v-grgl')
+      + P('M14 191.5Q20 187 26 191.5M30 191.5Q36 187 42 191.5M46 191.5Q52 187 58 191.5', 'v-grg')
+      + P('M25.5 21.5L25.5 36C25.5 46 17 50 11 56C6 61 4 66 4 74L4 182Q4 194 16 194L56 194Q68 194 68 182L68 74C68 66 66 61 61 56C55 50 46.5 46 46.5 36L46.5 21.5', 'v-gol')
+      + P('M23 19.5L49 19.5Q50.5 19.5 50.5 21L50.5 22Q50.5 23.5 49 23.5L23 23.5Q21.5 23.5 21.5 22L21.5 21Q21.5 19.5 23 19.5Z', 'v-gol', ' style="fill:var(--g3)"')
+      + P('M11 80L11 166', 'v-ghl') + P('M62 86L62 160', 'v-ghl2') + P('M18 54Q13 59 10.5 66', 'v-ghl2') + P('M27.6 25L27.6 35', 'v-ghl2', ' style="stroke-width:1.4"')
+      + '<g class="v-cap">' + P('M26 5.5Q26 4 28 4L44 4Q46 4 46 5.5L46.6 15.6L25.4 15.6Z', '', ' fill="url(#vg-cap)"')
+      + P('M25.2 16.4L46.8 16.4L46.8 19.2L25.2 19.2Z', '', ' fill="url(#vg-cap)"')
+      + P('M30.5 5.6L30.5 14.6M33.5 5.6L33.5 14.6M36.5 5.6L36.5 14.6M39.5 5.6L39.5 14.6M42.5 5.6L42.5 14.6', '', ' style="fill:none;stroke:rgba(255,255,255,.3);stroke-width:1"')
+      + P('M27.8 6L27.8 14', '', ' style="fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.8;stroke-linecap:round"') + '</g>'
+      + '</g>',
+    spout: [46.5, 21], mouth: [28, 44, 21], def: 1.5
+  };
+
+  /* ---------- Стакан: tapered drinking glass ---------- */
+  const glass = {
+    kk: 'Стакан', ru: 'стакан', note: 'стеклянный стакан',
+    vb: [72, 99],
+    inner: 'M6.8 9L65.2 9L58.1 84Q57.9 86 55.9 86L16.1 86Q14.1 86 13.9 84Z',
+    top: 12, bottom: 86,
+    back: '<ellipse class="v-sh" cx="36" cy="94.5" rx="30" ry="3.2"/>',
+    front: '<g class="v-gl">' + P('M6.8 9L65.2 9L58.1 84Q57.9 86 55.9 86L16.1 86Q14.1 86 13.9 84Z', '', ' fill="url(#vg-gl)"')
+      + P('M13.9 84Q14.1 86 16.1 86L55.9 86Q57.9 86 58.1 84L60.4 89.6Q60 94 56 94L16 94Q12 94 11.6 89.6Z', '', ' fill="var(--g3)"')
+      + P('M4 7L11.6 89.6Q12 94 16 94L56 94Q60 94 60.4 89.6L68 7', 'v-gol')
+      + '<ellipse class="v-grim" cx="36" cy="7" rx="32" ry="3"/>'
+      + P('M11 19L16.5 78', 'v-ghl') + P('M62 21L57.5 66', 'v-ghl2')
+      + '</g>',
+    spout: [68, 6.5], mouth: [8, 64, 7], def: .25
+  };
+
+  return { glass, cup, ryumka, jar, butylka, kese, kumgan, torsyk };
+})();
+</script>
+<script>
+/* Pour: drag-to-pour interaction for «Вода по ёмкостям».
+   Plain script, no dependencies. Declares exactly one binding, `Pour`; works at top level or inside a { } block.
+
+   const pour = Pour.create({ root, rate, transfer, levelY, ghostScale, amount, onStart, onEnd, onTap, onBlocked });
+   pour.busy      true from drag start until onEnd has been called
+   pour.destroy() removes every listener, the overlay and the classes this module added            */
+const Pour = (() => {
+  'use strict';
+
+  const MAX_TILT = 105;               // deg at full tilt
+  const FLOW_A0 = 55, FLOW_A1 = 100;  // flow = smoothstep(FLOW_A0, FLOW_A1, |angle|)
+  const TILT_T = 0.4, UNTILT_T = 0.3; // s, upright <-> full tilt
+  const FLIP_T = 0.18;                // s, turning the ghost around (mirror)
+  const LIFT_T = 0.18;                // s, pick-up (scale, touch offset)
+  const RETURN_T = 0.26;              // s, fly back on release
+  const PAD = 16;                     // px, target rect expansion
+  const TOUCH_LIFT = 56;              // px, ghost above the finger
+  const LIFT_SCALE = 1.06;            // lifted look
+  const EDGE = 70, SCROLL_MAX = 1100; // auto-scroll zone (px) and top speed (px/s)
+  const PIVOT_K = 0.5;                // rotation pivot: 0 = grab point, 1 = spout
+  const ZERO_GRACE = 0.08;            // s of zero transfers before a pour counts as blocked
+  const RM_DWELL = 0.15;              // s over a target before the (instant) reduced-motion tilt, so passing by doesn't pour
+  const HOLD_TILT = 35;               // deg: lean kept over a target that is full or too high to reach
+  const DEG = Math.PI / 180;
+  const WATER = { '--w1': '#a8deff', '--w2': '#2f8ff0', '--w3': '#0b4fb8', '--wtop': '#dff4ff' }; // last-resort colours
+  const DROPS = [[-10, -12, 0], [9, -14, -0.14], [-4, -18, -0.27], [13, -8, -0.36], [-14, -7, -0.2], [4, -11, -0.07]];
+
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const easeInOut = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const approach = (v, to, step) => (v < to ? Math.min(to, v + step) : Math.max(to, v - step));
+  const r2 = v => Math.round(v * 100) / 100;
+  const nz = v => (Math.abs(v) < 0.02 ? (v < 0 ? -0.02 : 0.02) : v); // never scale by 0 while turning around
+  const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+  const P_HOLD = Math.acos(1 - 2 * HOLD_TILT / MAX_TILT) / Math.PI; // tilt progress giving HOLD_TILT
+  let uid = 0;
+
+  // Give every id inside the clone a suffix and update url(#…) and href="#…" references to it.
+  function renameIds(svg, suffix) {
+    const map = Object.create(null);
+    let any = false;
+    svg.removeAttribute('id');
+    svg.querySelectorAll('[id]').forEach(el => { map[el.id] = el.id + suffix; el.id += suffix; any = true; });
+    if (!any) return;
+    const re = /url\(\s*(['"]?)#([^'")\s]+)\1\s*\)/g;
+    [svg].concat(Array.from(svg.querySelectorAll('*'))).forEach(el => {
+      Array.from(el.attributes).forEach(a => {
+        const v = a.value;
+        if (v.indexOf('#') < 0) return;
+        let nv = v;
+        if (a.localName === 'href' && v[0] === '#' && map[v.slice(1)]) nv = '#' + map[v.slice(1)];
+        else if (v.indexOf('url(') >= 0) nv = v.replace(re, (m, q, id) => (map[id] ? 'url(' + q + '#' + map[id] + q + ')' : m));
+        if (nv !== v) el.setAttributeNS(a.namespaceURI, a.name, nv);
+      });
+    });
+  }
+
+  // viewBox -> box pixels for preserveAspectRatio xMidYMid meet (the default)
+  function vbMap(svg, w, h) {
+    const vb = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width || !vb.height) return { x: 0, y: 0, w, h, k: 1, ox: 0, oy: 0 };
+    const k = Math.min(w / vb.width, h / vb.height);
+    return { x: vb.x, y: vb.y, w: vb.width, h: vb.height, k, ox: (w - vb.width * k) / 2, oy: (h - vb.height * k) / 2 };
+  }
+
+  // The clip path that holds the water (the vessel's inside): its bounding box and an outline polygon, viewBox units.
+  function clipShape(svg) {
+    const clips = Array.from(svg.querySelectorAll('clipPath'));
+    let cp = null;
+    const inner = svg.querySelector('.tiltw') || svg.querySelector('.lvl');
+    const holder = inner && inner.parentElement && inner.parentElement.closest('[clip-path]');
+    const m = holder && /url\(\s*['"]?#([^'")\s]+)/.exec(holder.getAttribute('clip-path') || '');
+    if (m) cp = clips.find(c => c.id === m[1]) || null;
+    if (!cp) cp = clips[0];
+    if (!cp) return null;
+    let box = null, main = null, mainA = 0;
+    Array.from(cp.children).forEach(el => {
+      try {
+        const b = el.getBBox();
+        if (!(b.width > 0 && b.height > 0)) return;
+        if (b.width * b.height > mainA) { mainA = b.width * b.height; main = el; }
+        if (!box) box = { x: b.x, y: b.y, width: b.width, height: b.height };
+        else {
+          const x0 = Math.min(box.x, b.x), y0 = Math.min(box.y, b.y);
+          box = { x: x0, y: y0, width: Math.max(box.x + box.width, b.x + b.width) - x0, height: Math.max(box.y + box.height, b.y + b.height) - y0 };
+        }
+      } catch (e) { /* not rendered */ }
+    });
+    if (!box) return null;
+    let poly = null;
+    try {
+      const len = main.getTotalLength();
+      if (len > 0) {
+        let mt = null;
+        try { const c = main.transform && main.transform.baseVal.consolidate(); mt = c && c.matrix; } catch (e) { /* none */ }
+        poly = [];
+        for (let i = 0; i < 120; i++) {
+          const q = main.getPointAtLength(len * i / 120);
+          poly.push(mt ? [mt.a * q.x + mt.c * q.y + mt.e, mt.b * q.x + mt.d * q.y + mt.f] : [q.x, q.y]);
+        }
+      }
+    } catch (e) { poly = null; }
+    return { box, poly };
+  }
+
+  // Area of the polygon on the side where ux*x + uy*y >= c (the water side of a surface line).
+  function wetArea(P, ux, uy, c) {
+    const out = [];
+    let prev = P[P.length - 1], pv = ux * prev[0] + uy * prev[1] - c;
+    for (let i = 0; i < P.length; i++) {
+      const cur = P[i], cv = ux * cur[0] + uy * cur[1] - c;
+      if ((cv >= 0) !== (pv >= 0)) { const t = pv / (pv - cv); out.push([prev[0] + (cur[0] - prev[0]) * t, prev[1] + (cur[1] - prev[1]) * t]); }
+      if (cv >= 0) out.push(cur);
+      prev = cur; pv = cv;
+    }
+    let a = 0;
+    for (let i = 0, j = out.length - 1; i < out.length; j = i++) a += (out[j][0] + out[i][0]) * (out[j][1] - out[i][1]);
+    return Math.abs(a) / 2;
+  }
+  // Surface offset c (along u) that keeps the same water area as the upright level y.
+  function surfaceFor(P, y, ux, uy) {
+    const want = wetArea(P, 0, 1, y);
+    let lo = Infinity, hi = -Infinity;
+    for (const p of P) { const v = ux * p[0] + uy * p[1]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (want <= 1e-6) return hi + 6;                 // empty: surface beyond the vessel
+    if (want >= wetArea(P, 0, 1, -1e9) - 1e-6) return lo - 6;
+    for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (wetArea(P, ux, uy, mid) > want) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
+  // Part [t0, t1] of a cubic Bézier given as [x0,y0,x1,y1,x2,y2,x3,y3]
+  function subCubic(p, t0, t1) {
+    const left = (q, t) => {
+      const ax = lerp(q[0], q[2], t), ay = lerp(q[1], q[3], t), bx = lerp(q[2], q[4], t), by = lerp(q[3], q[5], t);
+      const cx = lerp(q[4], q[6], t), cy = lerp(q[5], q[7], t), dx = lerp(ax, bx, t), dy = lerp(ay, by, t);
+      const ex = lerp(bx, cx, t), ey = lerp(by, cy, t);
+      return [q[0], q[1], ax, ay, dx, dy, lerp(dx, ex, t), lerp(dy, ey, t)];
+    };
+    const right = (q, t) => {
+      const ax = lerp(q[0], q[2], t), ay = lerp(q[1], q[3], t), bx = lerp(q[2], q[4], t), by = lerp(q[3], q[5], t);
+      const cx = lerp(q[4], q[6], t), cy = lerp(q[5], q[7], t), dx = lerp(ax, bx, t), dy = lerp(ay, by, t);
+      const ex = lerp(bx, cx, t), ey = lerp(by, cy, t);
+      return [lerp(dx, ex, t), lerp(dy, ey, t), ex, ey, cx, cy, q[6], q[7]];
+    };
+    const a = t1 < 1 ? left(p, Math.max(t1, 1e-4)) : p;
+    return t0 > 0 ? right(a, clamp(t0 / Math.max(t1, 1e-4), 0, 1)) : a;
+  }
+
+  function create(opts) {
+    const o = opts || {};
+    const root = o.root;
+    if (!root || typeof root.addEventListener !== 'function') throw new TypeError('Pour.create: options.root must be an element');
+    const doc = root.ownerDocument || document;
+    const win = doc.defaultView || window;
+    const html = doc.documentElement;
+    const n = ++uid;
+    const now = () => (win.performance && win.performance.now ? win.performance.now() : Date.now());
+    const reduced = () => !!(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const call = (name, ...args) => {
+      const f = o[name];
+      if (typeof f !== 'function') return undefined;
+      try { return f.apply(null, args); } catch (err) { console.error('[Pour] ' + name + ' threw', err); return undefined; }
+    };
+
+    let g = null;      // gesture: armed or dragging
+    let back = null;   // ghost flying back after release
+    let raf = 0, lastTs = 0;
+    let layer = null, E = null;
+    let dead = false, noClickUntil = 0;
+    let vpW = 0, vpH = 0;
+    // stream: lives a little longer than the gesture (the tail falls after the pour stops)
+    const st = { want: false, on: false, vis: false, head: 0, tail: 0, fall: 0.15, sx: 0, sy: 0, ex: 0, ey: 0, mouth: 0, dir: 1, w: 0, k: 1, flow: 0, to: null, rm: false };
+
+    const cards = () => root.querySelectorAll('[data-pid]');
+    const findCard = pid => { for (const c of cards()) if (c.getAttribute('data-pid') === pid) return c; return null; };
+    const artOf = c => (c ? c.querySelector('.art') : null);
+
+    // ---------- overlay
+    function ensureLayer() {
+      if (!layer) {
+        layer = doc.createElement('div');
+        layer.className = 'pour-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        const mk = 'pour-mk' + n;
+        layer.innerHTML =
+          '<svg class="pour-stream" xmlns="http://www.w3.org/2000/svg" focusable="false">' +
+          '<defs><mask id="' + mk + '" maskUnits="userSpaceOnUse" x="-500" y="-500" width="4000" height="4000">' +
+          '<rect class="pour-mk-a" x="-500" y="-500" width="4000" height="500" fill="#fff"/>' +
+          '<rect class="pour-mk-b" x="-500" y="0" width="4000" height="4000" fill="#fff" fill-opacity=".5"/></mask></defs>' +
+          '<g class="pour-s" mask="url(#' + mk + ')" style="display:none"><path class="pour-s-edge"/><path class="pour-s-body"/><path class="pour-s-dash"/></g>' +
+          '<g class="pour-splash"><g class="pour-splash-in"><ellipse class="pour-foam" rx="5" ry="1.8"/>' +
+          '<ellipse class="pour-ring" rx="8" ry="2.4"/><ellipse class="pour-ring pour-ring-2" rx="8" ry="2.4"/>' +
+          DROPS.map(d => '<circle class="pour-drop" r="1.5" style="--dx:' + d[0] + 'px;--dy:' + d[1] + 'px;animation-delay:' + d[2] + 's"/>').join('') +
+          '</g></g></svg>';
+        const q = s => layer.querySelector(s);
+        E = { svg: q('.pour-stream'), mask: q('mask'), ma: q('.pour-mk-a'), mb: q('.pour-mk-b'), s: q('.pour-s'), edge: q('.pour-s-edge'), body: q('.pour-s-body'), dash: q('.pour-s-dash'), splash: q('.pour-splash') };
+      }
+      if (!layer.isConnected) doc.body.appendChild(layer);
+      layer.hidden = false;
+    }
+    // Water colour is per vessel: the page sets --w1 --w2 --w3 --wtop on each .art. Copy the source's onto the overlay.
+    function takeColours(art) {
+      let cs = null, rs = null;
+      try { cs = win.getComputedStyle(art); rs = win.getComputedStyle(html); } catch (err) { /* detached */ }
+      for (const k in WATER) {
+        const v = ((cs && cs.getPropertyValue(k)) || '').trim() || ((rs && rs.getPropertyValue(k)) || '').trim() || WATER[k];
+        E.svg.style.setProperty(k, v);
+      }
+    }
+
+    // ---------- gesture
+    function onDown(e) {
+      if (dead || e.button !== 0 || e.isPrimary === false) return; // primary contact / left button only
+      if (g) {
+        // a lost pointerup must not leave a gesture stuck
+        if (!g.dragging) disarm();
+        else if (e.pointerType === 'mouse' && g.type === 'mouse') release(true);
+        else return;
+      }
+      const t = e.target;
+      const art = t && t.closest ? t.closest('.art') : null;
+      if (!art || !root.contains(art)) return;
+      const card = art.closest('[data-pid]');
+      if (!card || !root.contains(card)) return;
+      if (back) finishBack();
+      g = { pid: card.getAttribute('data-pid'), card, art, id: e.pointerId, type: e.pointerType || 'mouse', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, dragging: false };
+      try { art.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or already released */ }
+      win.addEventListener('pointermove', onMove, true);
+      win.addEventListener('pointerup', onUp, true);
+      win.addEventListener('pointercancel', onCancel, true);
+      win.addEventListener('keydown', onKey, true);
+      win.addEventListener('blur', onBlur);
+      doc.addEventListener('visibilitychange', onVis);
+    }
+    function onMove(e) {
+      if (!g || e.pointerId !== g.id) return;
+      g.x = e.clientX; g.y = e.clientY;
+      if (!g.dragging && Math.hypot(g.x - g.x0, g.y - g.y0) > (g.type === 'touch' ? 8 : 6)) start();
+    }
+    function onUp(e) {
+      if (!g || e.pointerId !== g.id) return;
+      if (g.dragging) { g.x = e.clientX; g.y = e.clientY; release(false); }
+      else { const pid = g.pid; disarm(); call('onTap', pid, e); }
+    }
+    function onCancel(e) { if (g && e.pointerId === g.id) { if (g.dragging) release(true); else disarm(); } }
+    function onKey(e) {
+      if (!g || (e.key !== 'Escape' && e.key !== 'Esc')) return;
+      if (g.dragging) { e.preventDefault(); e.stopPropagation(); release(true); } else disarm();
+    }
+    function onBlur() { if (g) { if (g.dragging) release(true); else disarm(); } }
+    function onVis() { if (doc.hidden) onBlur(); }
+    function offWin() {
+      win.removeEventListener('pointermove', onMove, true);
+      win.removeEventListener('pointerup', onUp, true);
+      win.removeEventListener('pointercancel', onCancel, true);
+      win.removeEventListener('keydown', onKey, true);
+      win.removeEventListener('blur', onBlur);
+      doc.removeEventListener('visibilitychange', onVis);
+    }
+    function disarm() {
+      if (!g) return;
+      try { g.art.releasePointerCapture(g.id); } catch (err) { /* ignore */ }
+      offWin();
+      g = null;
+    }
+    // iOS Safari: page scroll is stopped only by a non-passive touchmove listener that exists before the touch starts
+    function onTouchMove(e) { if (g && e.cancelable) e.preventDefault(); }
+    function onContext(e) { if (g) e.preventDefault(); }
+    function onSelect(e) { if (g) e.preventDefault(); }
+    function onDragStart(e) { const t = e.target; if (g || (t && t.closest && t.closest('.art'))) e.preventDefault(); }
+    function onClickCapture(e) { if (noClickUntil && now() < noClickUntil) { e.preventDefault(); e.stopPropagation(); } noClickUntil = 0; }
+
+    function start() {
+      const G = g;
+      if (!G.card.isConnected || !G.art.isConnected) {
+        const c = findCard(G.pid), a = artOf(c);
+        if (!c || !a) { disarm(); return; }
+        G.card = c; G.art = a;
+      }
+      const art = G.art, r = art.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) { disarm(); return; }
+      ensureLayer();
+      takeColours(art);
+      G.W = r.width; G.H = r.height;
+      G.gx = clamp(G.x0 - r.left, 0, G.W); G.gy = clamp(G.y0 - r.top, 0, G.H);
+      const map = vbMap(art, G.W, G.H);
+      const shape = clipShape(art), cb = shape && shape.box;
+      G.poly = shape && shape.poly && shape.poly.length > 8 ? shape.poly : null;
+      G.tcx = cb ? cb.x + cb.width / 2 : map.x + map.w / 2;           // vessel axis, viewBox units
+      G.clipBottom = cb ? cb.y + cb.height : null;
+      const vcx = map.ox + (G.tcx - map.x) * map.k;                    // vessel axis, box px
+      let sx = vcx, sy = cb ? map.oy + (cb.y - map.y) * map.k : G.H * 0.06;
+      const spEl = art.querySelector('.spout');
+      if (spEl) {
+        const q = spEl.getBoundingClientRect();
+        if (q.width || q.height || q.left || q.top) { sx = q.left + q.width / 2 - r.left; sy = q.top + q.height / 2 - r.top; }
+      }
+      G.sx = sx; G.sy = sy;
+      const half = cb ? cb.width * map.k / 2 : G.W / 2;
+      G.ns = Math.abs(sx - vcx) > half * 0.15 ? Math.sign(sx - vcx) : 0; // natural spout side: -1, 0, +1
+
+      const clone = art.cloneNode(true);
+      renameIds(clone, '-g');
+      ['tabindex', 'role', 'aria-label', 'aria-labelledby', 'aria-describedby', 'aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-valuetext'].forEach(a => clone.removeAttribute(a));
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('focusable', 'false');
+      clone.classList.add('pour-gsvg');
+      clone.style.width = '100%';
+      clone.style.height = '100%';
+      const wrap = doc.createElement('div');
+      wrap.className = 'pour-lift';
+      const ghost = doc.createElement('div');
+      ghost.className = 'pour-ghost';
+      ghost.style.width = G.W + 'px';
+      ghost.style.height = G.H + 'px';
+      ghost.appendChild(clone);
+      wrap.appendChild(ghost);
+      layer.appendChild(wrap);
+      G.wrap = wrap; G.ghost = ghost;
+      G.lvl = clone.querySelector('.lvl');
+      G.tilt = clone.querySelector('.tiltw');
+      const m0 = G.lvl && /translateY\(\s*(-?[\d.]+)/.exec(G.lvl.style.transform || '');
+      G.ly = num(call('levelY', G.pid), m0 ? parseFloat(m0[1]) : NaN);
+      G.gs = clamp(num(call('ghostScale', G.pid), 1), 0.1, 4);
+      G.rm = st.rm = reduced();
+      Object.assign(G, {
+        lift: 0, p: 0, dir: G.ns || 1, want: G.ns || 1, dirSet: false, mx: 1, mxT: 1,
+        atx: 0, aty: 0, asx: 0, asy: 0, fit: 1, lowFinal: false, low: false, lowT: 0, hold: null, holdX: 0, holdY: 0, overT: 0,
+        tcard: null, target: null, last: null, moved: 0, by: {}, blocked: new Set(),
+        zeroT: 0, carry: 0, sacc: 0, pose: null
+      });
+      G.dragging = true;
+      G.card.classList.add('lifted');
+      html.classList.add('pour-dragging');
+      call('onStart', G.pid);
+      if (g !== G) return; // destroyed or ended inside onStart
+      if (!G.card.isConnected) {
+        const c = findCard(G.pid);
+        if (c) { G.card = c; G.art = artOf(c) || c; c.classList.add('lifted'); }
+      }
+      lastTs = 0;
+      dragFrame(0);
+      loop();
+    }
+
+    // ---------- frame loop (one rAF chain, only while something moves)
+    function loop() { if (!raf && !dead) raf = win.requestAnimationFrame(frame); }
+    function frame(ts) {
+      raf = 0;
+      if (dead) return;
+      const t = typeof ts === 'number' ? ts : now();
+      const dt = lastTs ? clamp((t - lastTs) / 1000, 0, 0.05) : 0;
+      lastTs = t;
+      if (g && g.dragging) dragFrame(dt);
+      if (back) backFrame(dt);
+      streamFrame(dt);
+      if ((g && g.dragging) || back || st.on) loop();
+      else { lastTs = 0; if (layer) layer.hidden = true; }
+    }
+
+    function autoScroll(G, dt, vh) {
+      let v = 0;
+      if (G.y < EDGE) v = -SCROLL_MAX * Math.pow(clamp((EDGE - G.y) / EDGE, 0, 1), 2);
+      else if (G.y > vh - EDGE) v = SCROLL_MAX * Math.pow(clamp((G.y - vh + EDGE) / EDGE, 0, 1), 2);
+      if (!v || !dt) { if (!v) G.sacc = 0; return; }
+      G.sacc += v * dt;
+      const step = G.sacc < 0 ? Math.ceil(G.sacc) : Math.floor(G.sacc);
+      if (!step) return;
+      G.sacc -= step;
+      try { win.scrollBy({ top: step, left: 0, behavior: 'instant' }); } catch (err) { win.scrollBy(0, step); }
+    }
+
+    function block(G, why) {
+      if (why !== 'empty') { G.hold = why; G.holdX = G.x; G.holdY = G.y; } // lean back: no water can go
+      const t = G.target;
+      if (t == null || G.blocked.has(t)) return;
+      G.blocked.add(t);
+      call('onBlocked', G.pid, t, why);
+    }
+    function isEmpty(G) {
+      if (typeof o.amount === 'function') {
+        const a = call('amount', G.pid);
+        if (typeof a === 'number' && isFinite(a)) return a <= 1e-9;
+      }
+      const y = num(call('levelY', G.pid), NaN);
+      return G.clipBottom != null && y >= G.clipBottom - 0.5;
+    }
+
+    function dragFrame(dt) {
+      const G = g;
+      if (!G.card.isConnected) { release(true); return; }
+      const vw = html.clientWidth || win.innerWidth, vh = html.clientHeight || win.innerHeight;
+      vpW = vw; vpH = vh;
+      autoScroll(G, dt, vh);
+
+      // ---- reads: all rects in one batch
+      let tc = null, tpid = null, best = Infinity;
+      for (const c of cards()) {
+        const pid = c.getAttribute('data-pid');
+        if (c === G.card || pid === G.pid) continue;
+        const r = c.getBoundingClientRect();
+        if (!(r.width || r.height)) continue;
+        if (G.x < r.left - PAD || G.x > r.right + PAD || G.y < r.top - PAD || G.y > r.bottom + PAD) continue;
+        const d = Math.hypot(G.x - (r.left + r.right) / 2, G.y - (r.top + r.bottom) / 2);
+        if (d < best) { best = d; tc = c; tpid = pid; }
+      }
+      let M = null;
+      if (tc) {
+        const tart = artOf(tc);
+        const ar = (tart || tc).getBoundingClientRect();
+        const me = tc.querySelector('.mouth');
+        let mr = me ? me.getBoundingClientRect() : null;
+        if (!mr || !(mr.width || mr.height)) mr = { left: ar.left + ar.width * 0.25, top: ar.top + ar.height * 0.05, width: ar.width * 0.5, height: 2 };
+        M = { cx: mr.left + mr.width / 2, top: mr.top, w: mr.width, ar, tart };
+      }
+      const prev = G.tcard;
+      if (tc !== prev) {
+        G.tcard = tc; G.target = tpid;
+        G.zeroT = 0; G.carry = 0; G.low = false; G.lowT = 0; G.dirSet = false; G.hold = null; G.overT = 0;
+        if (tc) G.last = tpid;
+      }
+
+      // ---- pose
+      const rm = G.rm, W = G.W, H = G.H, hw = W / 2;
+      G.lift = rm ? 1 : Math.min(1, G.lift + dt / LIFT_T);
+      const le = easeOut(G.lift);
+      if (G.lift < 1 || G.wrap.style.filter) shadow(G, le);
+      const s0 = lerp(1, G.gs * LIFT_SCALE, le);
+      // a big vessel tipped over a high opening (the bottle's neck near the top of the screen) would not fit
+      // between the opening and the top edge: shrink the ghost smoothly until it does
+      let fitT = 1;
+      if (M) { const need = s0 * (0.97 * W + 0.26 * H) + clamp(0.16 * H * s0, 16, 46); fitT = clamp((M.top - 8) / need, 0.3, 1); }
+      G.fit = rm ? fitT : approach(G.fit, fitT, dt * 2.5);
+      const s = s0 * G.fit;
+      const ax = G.x, ay = G.y - (G.type === 'touch' ? TOUCH_LIFT * le : 0);
+      if (M) {
+        // which way to pour: toward the target; straight below keeps the spout's own side
+        const dx = M.cx - (ax + s * (hw - G.gx)), T = Math.max(8, 0.12 * W * s);
+        if (!G.dirSet) { G.want = Math.abs(dx) < T ? (G.ns || G.dir) : Math.sign(dx); G.dirSet = true; }
+        else if (Math.abs(dx) >= T && Math.sign(dx) !== G.want) G.want = Math.sign(dx);
+        G.mxT = G.ns === 0 || G.ns === G.want ? 1 : -1;
+      }
+      let pT = 0;
+      if (M) {
+        if (G.dir !== G.want && G.p <= 0) G.dir = G.want;
+        if (G.dir === G.want && Math.sign(G.mx) === G.mxT) pT = G.hold ? P_HOLD : 1;
+        G.overT += dt;
+        if (rm && G.overT < RM_DWELL) pT = 0;
+      }
+      if (G.mx !== G.mxT && (G.p <= 0 || Math.sign(G.mx) === G.mxT)) G.mx = rm ? G.mxT : approach(G.mx, G.mxT, dt * 2 / FLIP_T);
+      G.p = rm ? pT : approach(G.p, pT, dt / (pT > G.p ? TILT_T : UNTILT_T));
+      const ang = G.dir * MAX_TILT * easeInOut(G.p);
+
+      const spx = hw + G.mx * (G.sx - hw), spy = G.sy;                 // spout in the (mirrored) box
+      const px = G.gx + PIVOT_K * (spx - G.gx), py = G.gy + PIVOT_K * (spy - G.gy);
+      const psx = ax + s * (px - G.gx), psy = ay + s * (py - G.gy);    // pivot on screen
+      if (M) {
+        // where the spout would be at full tilt; nudge the ghost so it sits a little above the mouth
+        const th = G.want * MAX_TILT * DEG, c = Math.cos(th), sn = Math.sin(th);
+        const fsx = hw + G.mxT * (G.sx - hw);
+        const fpx = G.gx + PIVOT_K * (fsx - G.gx), fpy = py;
+        const rx = fsx - fpx, ry = spy - fpy;
+        const SFx = ax + s * (fpx - G.gx) + s * (c * rx - sn * ry);
+        const SFy = ay + s * (fpy - G.gy) + s * (sn * rx + c * ry);
+        const hs = H * s, ws = W * s;
+        const gap = clamp(0.16 * hs, 16, 46);
+        // snap: over a target the ghost glides to the pouring spot above its opening, even when that is
+        // far above the pointer (a tall bottle's neck); the viewport clamp below still applies
+        const reachX = Math.max(0.55 * ws, 0.6 * M.ar.width), reachY = Math.max(clamp(0.6 * hs, 50, 170), M.ar.height + hs + 60);
+        G.atx = clamp(M.cx - G.want * Math.min(M.w * 0.3, 16) - SFx, -reachX, reachX);
+        G.aty = clamp(M.top - gap - SFy, -reachY, 0);
+        G.lowFinal = SFy + G.aty > M.top - 1;
+      }
+      const ka = rm ? 1 : 1 - Math.exp(-dt / 0.09);
+      G.asx += (G.atx - G.asx) * ka; G.asy += (G.aty - G.asy) * ka;
+      const pa = rm ? (G.p > 0 ? 1 : 0) : smoothstep(0, 0.55, G.p);
+      let dx = G.asx * pa, dy = G.asy * pa;
+
+      // keep the ghost inside the viewport
+      const th = ang * DEG, c = Math.cos(th), sn = Math.sin(th);
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (let i = 0; i < 4; i++) {
+        const u = (i & 1 ? W : 0) - px, v = (i & 2 ? H : 0) - py;
+        const X = psx + dx + s * (c * u - sn * v), Y = psy + dy + s * (sn * u + c * v);
+        if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+      }
+      const mg = 2;
+      if (x1 - x0 > vw - 2 * mg) dx += vw / 2 - (x0 + x1) / 2; else if (x0 < mg) dx += mg - x0; else if (x1 > vw - mg) dx += vw - mg - x1;
+      if (y1 - y0 > vh - 2 * mg) dy += mg - y0; else if (y0 < mg) dy += mg - y0; else if (y1 > vh - mg) dy += vh - mg - y1;
+      const ux = spx - px, uy = spy - py;
+      const SX = psx + dx + s * (c * ux - sn * uy), SY = psy + dy + s * (sn * ux + c * uy); // spout on screen
+
+      // ---- flow
+      if (G.hold === 'low' && !G.lowFinal && Math.hypot(G.x - G.holdX, G.y - G.holdY) > 12) G.hold = null; // lifted: try again
+      const flow = M ? smoothstep(FLOW_A0, FLOW_A1, Math.abs(ang)) : 0;
+      let pouring = false;
+      if (M && flow > 0) {
+        const low = SY > M.top - (G.low ? 3 : 0);
+        G.low = low;
+        if (low) {
+          G.lowT += dt; G.zeroT = 0; G.carry = 0;
+          if (G.lowFinal || G.lowT > 0.25) block(G, 'low');
+        } else {
+          G.lowT = 0;
+          const rate = Math.max(0, num(call('rate', G.pid, G.target), 0));
+          const want = rate * flow * dt + G.carry;
+          let moved = 0;
+          if (want > 0) { moved = num(call('transfer', G.pid, G.target, want), 0); if (!(moved > 1e-9)) moved = 0; }
+          if (moved > 0) {
+            G.moved += moved;
+            G.by[G.target] = (G.by[G.target] || 0) + moved;
+            G.zeroT = 0;
+            G.carry = Math.min(Math.max(0, want - moved), rate * 0.1);
+            pouring = true;
+          } else if (want > 0) {
+            G.carry = Math.min(want, rate * 0.1);   // a page that rounds tiny amounts still gets them, summed
+            G.zeroT += dt;
+            if (G.zeroT >= ZERO_GRACE) block(G, isEmpty(G) ? 'empty' : 'full');
+            else pouring = st.want && st.to === G.target;
+          } else pouring = st.want && st.to === G.target;
+        }
+      } else { G.zeroT = 0; G.carry = 0; G.lowT = 0; }
+      G.ly = num(call('levelY', G.pid), G.ly);
+
+      if (pouring) {
+        let ey = M.top + 2;
+        const tl = num(call('levelY', G.target), NaN);
+        if (M.tart && isFinite(tl)) { const mp = vbMap(M.tart, M.ar.width, M.ar.height); ey = M.ar.top + mp.oy + (tl - mp.y) * mp.k; }
+        ey = clamp(ey, M.top + 1, Math.max(M.top + 1, M.ar.bottom - M.ar.height * 0.03));
+        const k = clamp(Math.sqrt(W * H) * s / 150, 0.6, 1.5);
+        Object.assign(st, { want: true, to: G.target, sx: SX, sy: SY, ex: M.cx, ey, mouth: M.top, dir: G.dir, w: (2 + 6 * flow) * k, k, flow });
+      } else st.want = false;
+
+      // ---- writes
+      if (tc !== prev) { if (prev) prev.classList.remove('pour-over'); if (tc) tc.classList.add('pour-over'); }
+      G.ghost.style.transform = 'translate(' + r2(psx + dx) + 'px,' + r2(psy + dy) + 'px) rotate(' + r2(ang) + 'deg) scale(' + s.toFixed(4) +
+        ') translate(' + r2(-px) + 'px,' + r2(-py) + 'px) translate(' + r2(hw) + 'px,0) scale(' + nz(G.mx).toFixed(3) + ',1) translate(' + r2(-hw) + 'px,0)';
+      waterSync(G, ang);
+      G.pose = { x: psx + dx, y: psy + dy, ang, s, px, py, mx: G.mx, sx: SX, sy: SY, flow };
+    }
+
+    // Keep the ghost's water level and horizontal while it tilts: rotate .tiltw by -angle around (axis x, level y),
+    // then slide it along "down" so the water keeps the area it has upright (an empty vessel stays empty when tipped).
+    function waterSync(G, ang) {
+      if (!isFinite(G.ly)) return;
+      if (G.lvl) G.lvl.style.transform = 'translateY(' + r2(G.ly) + 'px)';
+      if (!G.tilt) return;
+      const a = ang * (G.mx < 0 ? -1 : 1);
+      let tr = '';
+      if (G.poly && Math.abs(a) > 0.01) {
+        const th = a * DEG, ux = Math.sin(th), uy = Math.cos(th);
+        const t = surfaceFor(G.poly, G.ly, ux, uy) - (ux * G.tcx + uy * G.ly);
+        tr = 'translate(' + r2(t * ux) + ' ' + r2(t * uy) + ') ';
+      }
+      G.tilt.setAttribute('transform', tr + 'rotate(' + r2(-a) + ' ' + r2(G.tcx) + ' ' + r2(G.ly) + ')');
+    }
+
+    // lifted shadow, faded in on pick-up and out on landing (k = 1: the pour.css shadow)
+    function shadow(G, k) {
+      if (k >= 1) { if (G.wrap.style.filter) G.wrap.style.filter = ''; return; }
+      const a = Math.max(0, k);
+      G.wrap.style.filter = 'drop-shadow(0 ' + r2(16 * a) + 'px ' + r2(14 * a) + 'px rgba(8,28,56,' + r2(0.22 * a) + ')) drop-shadow(0 ' + r2(4 * a) + 'px ' + r2(4 * a) + 'px rgba(8,28,56,' + r2(0.16 * a) + '))';
+    }
+
+    // ---------- release and fly back
+    function release(cancelled) {
+      const G = g;
+      if (!G) return;
+      try { G.art.releasePointerCapture(G.id); } catch (err) { /* ignore */ }
+      offWin();
+      g = null;
+      if (!G.dragging) return;
+      st.want = false;
+      if (G.tcard) G.tcard.classList.remove('pour-over');
+      html.classList.remove('pour-dragging');
+      noClickUntil = now() + 400;
+      const art = G.card.isConnected ? G.art : artOf(findCard(G.pid));
+      let dest = null;
+      if (art && art.isConnected) { const r = art.getBoundingClientRect(); if (r.width > 0 && r.height > 0) dest = r; }
+      const P = G.pose;
+      let from = null;
+      if (P) {
+        const th = P.ang * DEG, c = Math.cos(th), sn = Math.sin(th), ux = G.W / 2 - P.px, uy = G.H / 2 - P.py;
+        from = { x: P.x + P.s * (c * ux - sn * uy), y: P.y + P.s * (sn * ux + c * uy), ang: P.ang, s: P.s, mx: P.mx };
+      }
+      const to = dest ? { x: dest.left + dest.width / 2, y: dest.top + dest.height / 2, s: dest.width / G.W } : null;
+      back = { G, from, to, t: 0, dur: G.rm || !from ? 0 : RETURN_T, cancelled: !!cancelled };
+      if (back.dur === 0) { backFrame(0); return; }
+      loop();
+    }
+    function backFrame(dt) {
+      const B = back, G = B.G;
+      B.t += dt;
+      const u = B.dur > 0 ? clamp(B.t / B.dur, 0, 1) : 1, k = easeOut(u);
+      let ang = 0;
+      shadow(G, 1 - k);
+      if (B.from && B.to) {
+        // straighten up first, then turn back around (only when upright, so the water never skews)
+        const f = B.from, t = B.to, s = lerp(f.s, t.s, k);
+        const mx = f.mx === 1 ? 1 : lerp(f.mx, 1, easeInOut(clamp((u - 0.55) / 0.45, 0, 1)));
+        ang = lerp(f.ang, 0, easeOut(clamp(u / 0.6, 0, 1)));
+        G.mx = mx;
+        G.ghost.style.transform = 'translate(' + r2(lerp(f.x, t.x, k)) + 'px,' + r2(lerp(f.y, t.y, k)) + 'px) rotate(' + r2(ang) + 'deg) scale(' +
+          (s * nz(mx)).toFixed(4) + ',' + s.toFixed(4) + ') translate(' + r2(-G.W / 2) + 'px,' + r2(-G.H / 2) + 'px)';
+      } else {
+        if (B.from) ang = B.from.ang;
+        G.wrap.style.opacity = String(1 - k);
+      }
+      G.ly = num(call('levelY', G.pid), G.ly);
+      waterSync(G, ang);
+      if (k >= 1) finishBack();
+    }
+    function finishBack() {
+      const B = back;
+      if (!B) return;
+      back = null;
+      const G = B.G;
+      G.wrap.remove();
+      G.card.classList.remove('lifted');
+      call('onEnd', G.pid, { moved: G.moved, target: G.last, byTarget: G.by, cancelled: B.cancelled });
+    }
+
+    // ---------- stream
+    function streamFrame(dt) {
+      if (!E) return;
+      const rm = st.rm;
+      if (st.want) {
+        if (!st.on || st.tail > 0) { st.on = true; st.head = rm ? 1 : 0; st.tail = 0; }
+        st.fall = clamp(0.05 + Math.hypot(st.ex - st.sx, st.ey - st.sy) / 1500, 0.07, 0.3);
+        st.head = rm ? 1 : Math.min(1, st.head + dt / st.fall);
+      } else if (st.on) {
+        st.head = Math.min(1, st.head + dt / st.fall);
+        st.tail = rm ? 1 : Math.min(1, st.tail + dt / st.fall);
+        if (st.tail >= 1) st.on = false;
+      }
+      draw();
+    }
+    function draw() {
+      if (!st.on) {
+        if (st.vis) { E.s.style.display = 'none'; E.splash.classList.remove('pour-on'); st.vis = false; }
+        return;
+      }
+      const ddx = st.ex - st.sx, ddy = Math.max(1, st.ey - st.sy);
+      const lip = (3 + 12 * st.flow) * st.k;
+      const fwd = ddx * st.dir > 0 ? Math.max(Math.abs(ddx) * 0.55, lip) : lip;
+      const pts = [st.sx, st.sy, st.sx + st.dir * fwd, st.sy + ddy * 0.04, st.ex, st.ey - ddy * 0.55, st.ex, st.ey];
+      const b = subCubic(pts, st.tail * st.tail, st.head * st.head); // water accelerates as it falls
+      const d = 'M' + r2(b[0]) + ' ' + r2(b[1]) + 'C' + r2(b[2]) + ' ' + r2(b[3]) + ' ' + r2(b[4]) + ' ' + r2(b[5]) + ' ' + r2(b[6]) + ' ' + r2(b[7]);
+      E.edge.setAttribute('d', d); E.body.setAttribute('d', d); E.dash.setAttribute('d', d);
+      E.edge.style.strokeWidth = r2(st.w + 2) + 'px';
+      E.body.style.strokeWidth = r2(st.w) + 'px';
+      E.dash.style.strokeWidth = r2(Math.max(0.8, st.w * 0.42)) + 'px';
+      const W = Math.max(vpW, 1) + 1000, H = Math.max(vpH, 1) + 1000;
+      E.mask.setAttribute('width', W); E.mask.setAttribute('height', H);
+      E.ma.setAttribute('width', W); E.mb.setAttribute('width', W); E.mb.setAttribute('height', H);
+      E.ma.setAttribute('height', r2(st.mouth + 500));
+      E.mb.setAttribute('y', r2(st.mouth));
+      E.splash.setAttribute('transform', 'translate(' + r2(st.ex) + ' ' + r2(st.ey) + ') scale(' + r2(clamp(st.w / 5, 0.5, 2)) + ')');
+      E.splash.classList.toggle('pour-on', st.head >= 1 && st.tail === 0);
+      if (!st.vis) { E.s.style.display = ''; st.vis = true; }
+    }
+
+    // ---------- teardown
+    function destroy() {
+      if (dead) return;
+      dead = true;
+      root.removeEventListener('pointerdown', onDown);
+      root.removeEventListener('touchmove', onTouchMove, { passive: false });
+      root.removeEventListener('contextmenu', onContext);
+      root.removeEventListener('dragstart', onDragStart);
+      doc.removeEventListener('selectstart', onSelect);
+      win.removeEventListener('click', onClickCapture, true);
+      offWin();
+      if (raf) { win.cancelAnimationFrame(raf); raf = 0; }
+      if (g) {
+        try { g.art.releasePointerCapture(g.id); } catch (err) { /* ignore */ }
+        if (g.dragging) { g.card.classList.remove('lifted'); if (g.tcard) g.tcard.classList.remove('pour-over'); }
+        g = null;
+      }
+      if (back) { back.G.card.classList.remove('lifted'); back = null; }
+      html.classList.remove('pour-dragging');
+      if (layer) layer.remove();
+      layer = null; E = null; st.on = st.want = st.vis = false;
+    }
+
+    root.addEventListener('pointerdown', onDown);
+    root.addEventListener('touchmove', onTouchMove, { passive: false });
+    root.addEventListener('contextmenu', onContext);
+    root.addEventListener('dragstart', onDragStart);
+    doc.addEventListener('selectstart', onSelect);
+    win.addEventListener('click', onClickCapture, true);
+
+    return {
+      destroy,
+      get busy() { return !!((g && g.dragging) || back); }
+    };
+  }
+
+  return Object.freeze({ create });
+})();
+</script>
+<script>
 {
-const MAX=8,K='five-litres-v1',VMIN=.1,VMAX=1000;
-const TINTS=['#6fd0ff','#ffd166','#ff8fa3','#7ee2a8','#c3a6ff','#ffad6b','#4fd8cf','#f2e9d8'];
-const SH={
- jar:{t:40,b:153,o:'M14 34Q10 34 10 40L10 144Q10 156 22 156L78 156Q90 156 90 144L90 40Q90 34 86 34Z',c:'M13 37L87 37L87 144Q87 153 78 153L22 153Q13 153 13 144Z',x:'<rect class="nk" x="17" y="20" width="66" height="14" rx="3"/><path class="rg" d="M19 25L81 25M19 29L81 29"/>',r:'<ellipse class="rim" cx="50" cy="20" rx="33" ry="2.4"/>',h:'M20 50L20 136',h2:'M81 56L81 122'},
- beaker:{t:20,b:153,o:'M10 8L20 15L20 148Q20 156 28 156L82 156Q90 156 90 148L90 8',c:'M23 14L87 14L87 148Q87 153 82 153L28 153Q23 153 23 148Z',x:'<path class="tk" d="M74 119.75L87 119.75M74 86.5L87 86.5M74 53.25L87 53.25M80 136.4L87 136.4M80 103.1L87 103.1M80 69.9L87 69.9M80 36.6L87 36.6"/>',r:'<ellipse class="rim" cx="55" cy="9" rx="35" ry="2.4"/>',h:'M30 30L30 140',h2:'M64 34L64 58'},
- glass:{t:18,b:148,o:'M8 12L92 12L82 151Q81 156 75 156L25 156Q19 156 18 151Z',c:'M11 14L89 14L80 148L20 148Z',x:'<path d="M20 148L80 148L82 151Q81 156 75 156L25 156Q19 156 18 151Z" fill="var(--g3)"/>',r:'<ellipse class="rim" cx="50" cy="12" rx="42" ry="3"/>',h:'M19 26L26 138',h2:'M83 30L77 118'},
- mug:{t:26,b:154,o:'M8 18L72 18L72 140Q72 156 56 156L24 156Q8 156 8 140Z',c:'M10 20L70 20L70 140Q70 154 56 154L24 154Q10 154 10 140Z',x:'<path class="hd" d="M72 46Q95 46 95 78Q95 110 72 110"/><path class="hd2" d="M75 50Q91 51 91 76"/>',r:'<ellipse class="rim" cx="40" cy="18" rx="32" ry="2.4"/>',h:'M16 34L16 132',h2:'M64 40L64 118'},
- pot:{t:68,b:154,o:'M12 60L88 60L88 146Q88 156 78 156L22 156Q12 156 12 146Z',c:'M14 62L86 62L86 146Q86 154 78 154L22 154Q14 154 14 146Z',x:'<path class="hd" d="M5 60L95 60M12 76L2 76M88 76L98 76"/>',r:'',h:'M22 76L22 140',h2:'M79 80L79 132'}
-};
+const MAX=10,K='five-litres-v1',KP='five-litres-panel',VMIN=.1,VMAX=1000,CMIN=.05,CMAX=100;
+const PAL=[['#e5484d','Красный'],['#2a80e8','Синий'],['#30a46c','Зелёный'],['#f5b82e','Жёлтый'],['#8e4ec6','Фиолетовый'],['#f76b15','Оранжевый'],['#12a594','Бирюзовый'],['#e93d82','Розовый'],['#a0622d','Чай'],['#efe6d2','Кумыс'],['#6fc8ff','Голубой']];
+const CHIPS=[.05,.25,.5,1,1.5,2,3,5];
 const BCLIP='M87 37L87 50C87 64 73 71 59 81C36 96 25 108 25 126L25 312Q25 325 38 325L162 325Q175 325 175 312L175 126C175 108 164 96 141 81C127 71 113 64 113 50L113 37Z';
 const BOUT='M84 34L84 50C84 62 70 68 56 78C32 94 22 106 22 126L22 312Q22 328 38 328L162 328Q178 328 178 312L178 126C178 106 168 94 144 78C130 68 116 62 116 50L116 34Z';
-const BUB='<g class="bub"><circle cx="30" cy="24" r="2.2"/><circle cx="64" cy="42" r="1.6"/><circle cx="44" cy="70" r="2.6"/><circle cx="72" cy="16" r="1.3"/><circle cx="56" cy="100" r="1.8"/></g>';
 const BBUB='<g class="bub"><circle cx="60" cy="30" r="3"/><circle cx="130" cy="56" r="2.2"/><circle cx="96" cy="96" r="3.4"/><circle cx="150" cy="20" r="1.8"/><circle cx="76" cy="142" r="2.4"/><circle cx="140" cy="170" r="2"/></g>';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r2=x=>Math.round(x*100)/100;
 const fmt=x=>r2(x).toLocaleString('ru-RU',{maximumFractionDigits:2});
-const L=x=>fmt(x)+' л';
+const L=x=>fmt(x)+' л';
+const LV=x=>x<1?Math.round(x*1000)+' мл':L(x);
 const nm=c=>c.name.trim()||'Без подписи';
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const num=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.'));
+const isHex=h=>typeof h==='string'&&/^#[0-9a-f]{6}$/i.test(h);
+
+/* colours: one base hex per vessel, shaded into the water gradient */
+const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const mix=(a,b,t)=>'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const shades=h=>{const c=rgb(h),W=[255,255,255],lum=(.299*c[0]+.587*c[1]+.114*c[2])/255;return[mix(c,W,lum>.8?.55:.4),h,mix(c,[0,0,0],lum>.8?.16:.42),mix(c,W,lum>.8?.75:.66)]};
+const varsOf=h=>{const s=shades(h);return`--w1:${s[0]};--w2:${s[1]};--w3:${s[2]};--wtop:${s[3]}`};
+const paint=(el,h)=>{if(!el)return;const s=shades(h);['--w1','--w2','--w3','--wtop'].forEach((v,i)=>el.style.setProperty(v,s[i]))};
+const swVars=h=>{const s=shades(h);return`--c1:${s[0]};--c2:${s[1]};--c3:${s[2]}`};
+const colName=h=>(PAL.find(p=>p[0]===h.toLowerCase())||[0,'Свой цвет'])[1];
+const nextCol=()=>{const u=new Set(S.items.map(c=>c.col));return(PAL.find(p=>!u.has(p[0]))||PAL[S.items.length%PAL.length])[0]};
+
 const wave=(a,b)=>{let d=`M${a} 0`,i=0;for(let x=a;x<b;x+=25,i++)d+=`Q${x+12.5} ${i%2?3:-3} ${x+25} 0`;return d+`L${b} 8L${a} 8Z`};
-const water=(id,a,b,h,y,bub,lid)=>`<g clip-path="url(#${id})"><g class="lvl"${lid?` id="${lid}"`:''} style="transform:translateY(${y}px)"><g class="wv"><path d="${wave(a,b)}" fill="#a9e2ff"/></g><rect x="${a}" y="2" width="${b-a}" height="${h}" fill="url(#wg)"/>${bub}</g></g>`;
+const bubs=W=>{const r=[[.24,20,2],[.62,38,1.5],[.42,64,2.4],[.74,14,1.2],[.55,92,1.7]];return`<g class="bub">${r.map(([f,y,s])=>`<circle cx="${(W*f).toFixed(1)}" cy="${y}" r="${s}"/>`).join('')}</g>`};
+const ext=(W,H)=>Math.ceil(2*Math.max(W,H)/25)*25+25;
+const grad=id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset=".22" style="stop-color:var(--w2)"/><stop offset="1" style="stop-color:var(--w3)"/></linearGradient>`;
+const water=(id,g,a,b,h,y,bub)=>`<g clip-path="url(#${id})"><g class="tiltw"><g class="lvl" style="transform:translateY(${y}px)"><g class="wv"><path d="${wave(a,b)}" fill="var(--wtop)"/></g><rect x="${a}" y="2" width="${b-a}" height="${h}" fill="url(#${g})"/>${bub}</g></g></g>`;
 const sample=()=>({n:6,total:5,items:[
- {id:'a1',name:'Семья',amt:1.2,shape:'jar'},
- {id:'a2',name:'Работа',amt:1.6,shape:'beaker'},
- {id:'a3',name:'Учёба',amt:.6,shape:'glass'},
- {id:'a4',name:'Здоровье',amt:.3,shape:'mug'},
- {id:'a5',name:'Отдых',amt:.3,shape:'pot'}]});
-const valid=d=>!!d&&typeof d.total==='number'&&d.total>=VMIN&&d.total<=VMAX&&Array.isArray(d.items)&&d.items.length<=MAX&&Number.isInteger(d.n)&&d.items.every(c=>c&&typeof c.id==='string'&&/^[a-z0-9]{1,12}$/.test(c.id)&&typeof c.name==='string'&&typeof c.amt==='number'&&c.amt>=0&&c.amt<=d.total&&Object.prototype.hasOwnProperty.call(SH,c.shape))&&d.items.reduce((a,c)=>a+c.amt,0)<=d.total+1e-6;
-let S=null,U=[],tt=0;
-const used=()=>r2(S.items.reduce((a,c)=>a+c.amt,0));
-const rem=()=>r2(S.total-used());
+ {id:'a1',name:'Семья',amt:1.2,cap:2,type:'kumgan',col:'#e5484d'},
+ {id:'a2',name:'Работа',amt:1.2,cap:1.5,type:'butylka',col:'#2a80e8'},
+ {id:'a3',name:'Учёба',amt:.6,cap:1,type:'jar',col:'#30a46c'},
+ {id:'a4',name:'Здоровье',amt:.5,cap:1.5,type:'torsyk',col:'#f5b82e'},
+ {id:'a5',name:'Отдых',amt:.2,cap:.25,type:'kese',col:'#8e4ec6'}]});
+const OLD={jar:'jar',glass:'glass',beaker:'butylka',mug:'cup',pot:'jar',konek:'jar',saba:'butylka',tostagan:'cup'};
+const NICE=[.05,.1,.25,.3,.5,.75,1,1.5,2,2.5,3,4,5,6,8,10,15,20,25,30,40,50,75,100];
+const migrate=d=>{if(!d||typeof d!=='object')return d;if(d.total===undefined)d.total=5;
+ if(Array.isArray(d.items))d.items.forEach((c,i)=>{if(!c||typeof c!=='object')return;
+  if(!has(VESSELS,c.type)){const o=has(OLD,c.type)?OLD[c.type]:has(OLD,c.shape)?OLD[c.shape]:null;if(o&&has(VESSELS,o)){c.type=o;delete c.shape}}
+  if(has(VESSELS,c.type)&&typeof c.cap!=='number'&&typeof c.amt==='number')c.cap=Math.max(VESSELS[c.type].def,NICE.find(v=>v>=c.amt-1e-9)||CMAX);
+  if(!isHex(c.col))c.col=PAL[i%PAL.length][0]});
+ return d};
+const valid=d=>!!d&&typeof d.total==='number'&&d.total>=VMIN&&d.total<=VMAX&&Array.isArray(d.items)&&d.items.length<=MAX&&Number.isInteger(d.n)&&d.items.every(c=>c&&typeof c.id==='string'&&/^[a-z0-9]{1,12}$/.test(c.id)&&typeof c.name==='string'&&has(VESSELS,c.type)&&isHex(c.col)&&typeof c.cap==='number'&&c.cap>=CMIN&&c.cap<=CMAX&&typeof c.amt==='number'&&c.amt>=0&&c.amt<=c.cap+1e-6)&&d.items.reduce((a,c)=>a+c.amt,0)<=d.total+1e-6;
+let S=null,U=[],tt=0,B={},P=null,d0=null,sumT=0,booted=false;
+const used=()=>S.items.reduce((a,c)=>a+c.amt,0);
+const rem=()=>Math.max(0,S.total-used());
 const snap=()=>JSON.stringify(S);
 const push=s=>{U.push(s||snap());if(U.length>60)U.shift()};
 const save=()=>{try{localStorage.setItem(K,snap())}catch(e){}};
-const old=d=>{if(d&&typeof d==='object'&&d.total===undefined)d.total=5;return d};
-const load=()=>{try{const d=old(JSON.parse(localStorage.getItem(K)));return valid(d)?d:null}catch(e){return null}};
+const load=()=>{try{const d=migrate(JSON.parse(localStorage.getItem(K)));return valid(d)?d:null}catch(e){return null}};
 const say=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>m.classList.remove('on'),4200)};
-const lvlY=c=>{const s=SH[c.shape];return c.amt>0?s.b-c.amt/S.total*(s.b-s.t):s.b+6};
-const bY=()=>{const R=rem();return R>0?325-R/S.total*225:331};
+const item=id=>S.items.find(c=>c.id===id);
+const card=id=>$('#shelf').querySelector(`.card[data-id="${id}"]`);
+const busy=()=>!!(P&&P.busy);
+const lvlY=c=>{const V=VESSELS[c.type];return c.amt>1e-6?V.bottom-Math.min(1,c.amt/c.cap)*(V.bottom-V.top):V.bottom+6};
+const bY=()=>{const R=rem();return R>1e-6?325-R/S.total*225:331};
+const dock=matchMedia('(min-width:1100px)');
 
-const bottleHTML=()=>`<div class="card bcard"><div class="top"><svg id="bt" viewBox="0 0 250 340" role="img">
+function vesselSVG(key,uid,frac,live,col){
+ const V=VESSELS[key],[W,H]=V.vb,y=frac>1e-6?V.bottom-Math.min(1,frac)*(V.bottom-V.top):V.bottom+6;
+ return`<svg class="${live?'art':'th'}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"${col?` style="${varsOf(col)}"`:''}${live?' role="slider" tabindex="0" aria-valuemin="0"':' aria-hidden="true" focusable="false"'}><defs><clipPath id="cl-${uid}"><path d="${V.inner}"/></clipPath>${grad('wg-'+uid)}</defs>${V.back}<path d="${V.inner}" fill="var(--tint)"/>${water('cl-'+uid,'wg-'+uid,-ext(W,H),W+ext(W,H),ext(W,H)*1.6,y,live?bubs(W):'')}${V.front}${live?`<circle class="spout" cx="${V.spout[0]}" cy="${V.spout[1]}" r=".5" fill="none"/><rect class="mouth" x="${V.mouth[0]}" y="${V.mouth[2]-1}" width="${V.mouth[1]-V.mouth[0]}" height="2" fill="none"/>`:''}</svg>`}
+
+const bottleHTML=()=>`<div class="card bcard" data-pid="bottle"><svg class="art" viewBox="0 0 250 340" width="250" height="340" role="img" aria-label="Бутылка">
 <defs><clipPath id="cl-bt"><path d="${BCLIP}"/></clipPath></defs>
 <ellipse cx="100" cy="333" rx="84" ry="5" fill="var(--shadow)"/>
 <path d="${BCLIP}" fill="var(--btint)"/>
-${water('cl-bt',-100,300,240,bY(),BBUB,'btl')}
+${water('cl-bt','wg',-ext(250,340),250+ext(250,340),ext(250,340)*1.6,bY(),BBUB)}
 <path d="${BCLIP}" fill="url(#gl)"/>
 <path class="rg" d="M25 160Q100 168 175 160M25 205Q100 213 175 205M25 250Q100 258 175 250M25 292Q100 300 175 292"/>
 <path class="rgl" d="M25 163Q100 171 175 163M25 208Q100 216 175 208M25 253Q100 261 175 253M25 295Q100 303 175 295"/>
 <path class="ol" d="${BOUT}"/>
 <path class="hl" d="M38 134L38 300"/><path class="hl2" d="M163 140L163 292"/><path class="hl2" d="M70 86Q52 98 44 112"/>
-<path class="hd" d="M117 46Q152 46 146 80" style="stroke-width:5"/>
-<rect x="80" y="8" width="40" height="28" rx="6" fill="url(#capg)"/><rect x="76" y="32" width="48" height="8" rx="3" fill="url(#capg)"/>
-<path d="M90 13V31M98 13V31M106 13V31M114 13V31" stroke="rgba(255,255,255,.3)" stroke-width="2"/><rect x="83" y="11" width="5" height="21" rx="2.5" fill="rgba(255,255,255,.45)"/>
-<g id="ticks"></g>
-</svg></div>
-<div class="base"><div class="plank"></div><div class="pt"><span class="capt">в бутылке</span><div class="big" id="rem"></div><span class="capt mob" id="of"></span></div></div></div>`;
+<g class="bcap"><path class="hd" d="M117 46Q152 46 146 80"/><rect x="80" y="8" width="40" height="28" rx="6" fill="url(#capg)"/><rect x="76" y="32" width="48" height="8" rx="3" fill="url(#capg)"/>
+<path d="M90 13V31M98 13V31M106 13V31M114 13V31" stroke="rgba(255,255,255,.3)" stroke-width="2"/><rect x="83" y="11" width="5" height="21" rx="2.5" fill="rgba(255,255,255,.45)"/></g>
+<g class="ticks"></g>
+<circle class="spout" cx="100" cy="36" r=".5" fill="none"/><rect class="mouth" x="86" y="35" width="28" height="2" fill="none"/>
+</svg>
+<div class="plank"></div><div class="pt"><span class="capt">в бутылке</span><div class="big"></div><span class="capt mob ofl"></span></div></div>`;
 
-const cardHTML=c=>{const s=SH[c.shape],id=c.id;return`<div class="card" data-id="${id}"><div class="top">
-<div class="tw"><input class="tag" id="tag-${id}" maxlength="20" placeholder="Подпись" aria-label="Подпись ёмкости" value="${esc(c.name)}"><button class="del" aria-label="Убрать ёмкость" title="Убрать ёмкость">×</button></div>
-<svg class="cup" viewBox="0 0 100 160" width="125" height="200" role="slider" tabindex="0" aria-valuemin="0">
-<defs><clipPath id="cl-${id}"><path d="${s.c}"/></clipPath></defs>
-<ellipse cx="50" cy="157" rx="42" ry="3.2" fill="var(--shadow)"/>
-<path d="${s.c}" fill="var(--tint)"/>
-${water('cl-'+id,-100,200,170,lvlY(c),BUB)}
-<path d="${s.c}" fill="url(#gl)"/>${s.x}<path class="ol" d="${s.o}"/>${s.r}
-<path class="hl" d="${s.h}"/><path class="hl2" d="${s.h2}"/>
-</svg></div>
-<div class="base"><div class="plank"></div><div class="pt"><div class="amt" tabindex="0" role="button" title="Дважды нажмите, чтобы ввести литры"></div></div></div></div>`};
+const cardHTML=c=>{const id=c.id;return`<div class="card" data-id="${id}" data-pid="${id}">
+<div class="tw"><input class="tag" id="tag-${id}" maxlength="20" placeholder="Подпись" aria-label="Подпись посуды" value="${esc(c.name)}"><button class="del" aria-label="Убрать посуду" title="Убрать посуду">×</button></div>
+${vesselSVG(c.type,id,c.amt/c.cap,true,c.col)}
+<div class="plank"></div><div class="pt"><div class="amtrow"><button class="dot" aria-haspopup="dialog" title="Цвет воды"></button><div class="amt" tabindex="0" role="button" title="Дважды нажмите, чтобы ввести литры"></div></div><div class="capl" tabindex="0" role="button" title="Нажмите, чтобы изменить объём посуды"></div></div></div>`};
 
-function setAmt(c,v){const mx=c.amt+rem();c.amt=r2(Math.max(0,Math.min(mx,v)));update()}
+const unitPx=()=>(parseFloat(getComputedStyle($('#shelf')).getPropertyValue('--bh'))||400)/340;
+function vSize(c,u){
+ const V=VESSELS[c.type],[W,H]=V.vb,bh=u*340;
+ let k=u*Math.cbrt(c.cap/V.def*5/S.total);
+ const lo=bh<300?56:70,hi=bh*.9;
+ if(H*k<lo)k=lo/H;if(H*k>hi)k=hi/H;
+ return[W*k,H*k]}
+function sizeAll(){const u=unitPx();S.items.forEach(c=>{const s=card(c.id)?.querySelector('.art');if(!s)return;const[w,h]=vSize(c,u);s.style.width=w.toFixed(1)+'px';s.style.height=h.toFixed(1)+'px'})}
 
-function editAmt(el,c){
- const a=el.querySelector('.amt');if(a.classList.contains('ed'))return;a.classList.add('ed');
- const inp=document.createElement('input');inp.className='amtin';inp.inputMode='decimal';inp.value=fmt(c.amt);inp.setAttribute('aria-label',`Сколько литров в «${nm(c)}»`);
+function setAmt(c,v){const mx=Math.min(c.cap,c.amt+rem());c.amt=r2(Math.max(0,Math.min(mx,v)));update();return c.amt}
+
+function editNum(box,cur,label,apply){
+ if(box.classList.contains('ed'))return;box.classList.add('ed');
+ const inp=document.createElement('input');inp.className='amtin';inp.inputMode='decimal';inp.value=fmt(cur);inp.setAttribute('aria-label',label);
  const fit=()=>{inp.style.width=Math.max(2,inp.value.length+.6)+'ch'};fit();
- a.querySelector('.n').replaceWith(inp);inp.focus();inp.select();
+ box.querySelector('.n').replaceWith(inp);inp.focus();inp.select();
  let done=false;
- const fin=(ok,back)=>{if(done)return;done=true;a.classList.remove('ed');
-  const v=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
-  if(ok&&isFinite(v)){const want=r2(Math.max(0,v));if(want!==c.amt){push();setAmt(c,want);if(want>c.amt)say(`Столько воды нет: в «${nm(c)}» налито ${L(c.amt)}, больше в бутылке не осталось.`)}}
-  update();if(back)a.focus({preventScroll:true})};
+ const fin=(ok,back)=>{if(done)return;done=true;box.classList.remove('ed');const v=num(inp.value);if(ok&&isFinite(v))apply(v);update();if(back)box.focus({preventScroll:true})};
  inp.addEventListener('input',fit);
  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();fin(true,true)}else if(e.key==='Escape'){e.preventDefault();fin(false,true)}});
  inp.addEventListener('blur',()=>fin(true));
 }
+function onDouble(el,fn){
+ let lt=0;
+ el.addEventListener('dblclick',fn);
+ el.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const n=Date.now();if(n-lt<350){e.preventDefault();lt=0;fn()}else lt=n});
+ el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key==='F2')&&!el.classList.contains('ed')){e.preventDefault();fn()}});
+}
+const amtApply=c=>v=>{const want=r2(Math.max(0,v));if(want===c.amt)return;push();setAmt(c,want);
+ if(c.amt<want)say(want>c.cap?`В «${nm(c)}» помещается только ${LV(c.cap)}. Чтобы налить больше, нажмите «из ${fmt(c.cap)} л» под посудой и увеличьте объём.`:`Столько воды нет: в «${nm(c)}» налито ${L(c.amt)}, больше в бутылке не осталось.`)};
+const PEN='<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.2 2.4a1.7 1.7 0 0 1 2.4 2.4l-8 8-3.3.9.9-3.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const capApply=c=>v=>{const nc=r2(Math.max(CMIN,Math.min(CMAX,v)));if(nc===c.cap)return;push();c.cap=nc;
+ if(c.amt>nc){c.amt=nc;say(`Объём «${nm(c)}» теперь ${LV(nc)}, лишняя вода вернулась в бутылку.`)}else say(`Объём «${nm(c)}» теперь ${LV(nc)}.`);sizeAll()};
 
 function bindCard(el,c){
- const svg=el.querySelector('.cup'),tag=el.querySelector('.tag'),am=el.querySelector('.amt');
- let t0=null,d0=null;
- let lt=0;
- am.addEventListener('dblclick',()=>editAmt(el,c));
- am.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const n=Date.now();if(n-lt<350){e.preventDefault();lt=0;editAmt(el,c)}else lt=n});
- am.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key==='F2')&&!am.classList.contains('ed')){e.preventDefault();editAmt(el,c)}});
+ const svg=el.querySelector('.art'),tag=el.querySelector('.tag'),am=el.querySelector('.amt'),cp=el.querySelector('.capl'),dt=el.querySelector('.dot');
+ let t0=null;
+ onDouble(am,()=>editNum(am,c.amt,`Сколько литров в «${nm(c)}»`,amtApply(c)));
+ const capEdit=()=>{if(busy()||cp.classList.contains('ed'))return;closePop();editNum(cp,c.cap,`Объём «${nm(c)}», литров`,capApply(c))};
+ cp.addEventListener('click',capEdit);
+ cp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='F2'){e.preventDefault();capEdit()}});
+ dt.addEventListener('click',e=>{e.stopPropagation();if(busy())return;popFor===c?closePop(true):openPop(c,dt)});
  tag.addEventListener('focus',()=>{t0=snap()});
- tag.addEventListener('input',()=>{c.name=tag.value;update()});
+ tag.addEventListener('input',()=>{c.name=tag.value;update(true);summary(rem())});
  tag.addEventListener('change',()=>{if(t0&&t0!==snap())push(t0);t0=null;update()});
- el.querySelector('.del').addEventListener('click',()=>{push();S.items=S.items.filter(x=>x!==c);build();say(`«${nm(c)}» убрана${c.amt>0?`, ${L(c.amt)} вернулись в бутылку`:''}.`)});
- const fromY=e=>{const r=svg.getBoundingClientRect(),s=SH[c.shape],y=(e.clientY-r.top)/r.height*160,f=(s.b-y)/(s.b-s.t);setAmt(c,Math.round(Math.max(0,Math.min(1,f))*S.total*20)/20)};
- let tm=0,sx=0,sy=0,moved=false,grab=false;
- const begin=e=>{d0=snap();svg.classList.add('drag');fromY(e)};
- const end=()=>{if(!d0)return;svg.classList.remove('drag');if(d0!==snap())push(d0);d0=null;update()};
- svg.addEventListener('pointerdown',e=>{
-  if(e.pointerType!=='touch'){e.preventDefault();svg.setPointerCapture(e.pointerId);begin(e);return}
-  sx=e.clientX;sy=e.clientY;moved=false;grab=false;const at={clientY:e.clientY};clearTimeout(tm);
-  tm=setTimeout(()=>{if(moved)return;grab=true;begin(at);navigator.vibrate?.(8)},260)});
- svg.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'&&!grab){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;clearTimeout(tm)}return}
-  if(d0)fromY(e)});
- svg.addEventListener('touchmove',e=>{if(grab)e.preventDefault()},{passive:false});
- svg.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){clearTimeout(tm);if(!grab&&!moved)begin(e);grab=false}end()});
- svg.addEventListener('pointercancel',()=>{clearTimeout(tm);grab=false;end()});
+ el.querySelector('.del').addEventListener('click',()=>{if(busy())return;closePop();push();S.items=S.items.filter(x=>x!==c);build();say(`«${nm(c)}» убрана${c.amt>0?`, ${L(c.amt)} вернулись в бутылку`:''}.`)});
  svg.addEventListener('contextmenu',e=>e.preventDefault());
- svg.addEventListener('keydown',e=>{const a=S.total/50,b=S.total/10,d={ArrowUp:a,ArrowRight:a,ArrowDown:-a,ArrowLeft:-a,PageUp:b,PageDown:-b}[e.key];if(d===undefined&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();push();setAmt(c,e.key==='Home'?0:e.key==='End'?c.amt+rem():c.amt+d)});
+ svg.addEventListener('keydown',e=>{const a=c.cap/20,b=c.cap/5,d={ArrowUp:a,ArrowRight:a,ArrowDown:-a,ArrowLeft:-a,PageUp:b,PageDown:-b}[e.key];if(d===undefined&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();if(busy())return;push();setAmt(c,e.key==='Home'?0:e.key==='End'?c.cap:c.amt+d)});
 }
 
 function build(){
  const sh=$('#shelf');
  sh.innerHTML=bottleHTML()+S.items.map(cardHTML).join('');
- S.items.forEach(c=>bindCard(sh.querySelector(`[data-id="${c.id}"]`),c));
- update();
+ const bc=sh.querySelector('.bcard');
+ B={lvl:bc.querySelector('.lvl'),ticks:bc.querySelector('.ticks'),rem:bc.querySelector('.big'),of:bc.querySelector('.ofl'),svg:bc.querySelector('svg')};
+ S.items.forEach(c=>bindCard(card(c.id),c));
+ sizeAll();update();
 }
 
 function setVol(){
- const vi=$('#vol'),v=r2(Math.min(VMAX,Math.max(VMIN,parseFloat(String(vi.value).replace(',','.')))));
+ const vi=$('#vol'),v=r2(Math.min(VMAX,Math.max(VMIN,num(vi.value))));
  if(!isFinite(v)||v===S.total){vi.value=S.total;return}
  push();const u=used();
- if(v>=u){S.total=v;say(`Бутылка теперь на ${L(v)}.`)}
- else{const k=v/u;S.items.forEach(c=>c.amt=Math.floor(c.amt*k*100)/100);const big=S.items.reduce((a,c)=>c.amt>a.amt?c:a,S.items[0]);big.amt=r2(big.amt+v-used());S.total=v;say(`Бутылка теперь на ${L(v)}. Разлито было больше, поэтому вода в ёмкостях уменьшена пропорционально.`)}
- update();
+ if(v>=u-1e-9){S.total=v;say(`Бутылка теперь на ${L(v)}.`)}
+ else{const k=v/u;S.items.forEach(c=>c.amt=Math.floor(c.amt*k*100)/100);const big=S.items.reduce((a,c)=>c.amt>a.amt?c:a,S.items[0]);big.amt=r2(big.amt+v-used());S.total=v;say(`Бутылка теперь на ${L(v)}. Разлито было больше, поэтому вода в посуде уменьшена пропорционально.`)}
+ sizeAll();update();
 }
 
-function add(){
- if(S.items.length>=MAX)return;push();
- const cnt=k=>S.items.filter(c=>c.shape===k).length;
- const shape=Object.keys(SH).sort((a,b)=>cnt(a)-cnt(b))[0];
- const c={id:'a'+(S.n++),name:'',amt:0,shape};
- S.items.push(c);build();document.getElementById('tag-'+c.id)?.focus();
-}
-
-function update(){
+function update(light){
  const R=rem(),u=used(),T=S.total;
- $('#btl').style.transform=`translateY(${bY()}px)`;
- const rm=$('#rem');rm.textContent=L(R);rm.classList.toggle('empty',R<=0);
- $('#poured').textContent=R<=0?'всё разлито':`разлито ${L(u)} из ${L(T)}`;
- $('#of').textContent=`из ${L(T)}`;
- $('#undo').disabled=!U.length;$('#drain').disabled=u<=0;$('#addb').disabled=S.items.length>=MAX;
- {const st=[.1,.25,.5,1,2,2.5,5,10,20,25,50,100,200,250,500].find(x=>T/x<=6)||1000;let t='';
-  for(let i=1;i*st<=T+1e-9;i++){const v=r2(i*st),y=325-v/T*225;t+=`<path class="tk" d="M182 ${y}L192 ${y}"/><text class="tl" x="196" y="${y+6}">${fmt(v)} л</text>`}
-  $('#ticks').innerHTML=t;$('#bt').setAttribute('aria-label',`Бутылка на ${L(T)}`);
-  const vi=$('#vol');if(parseFloat(vi.value)!==T)vi.value=T}
+ B.lvl.style.transform=`translateY(${bY()}px)`;
+ B.rem.textContent=L(R);B.rem.classList.toggle('empty',R<=.005);
+ $('#poured').textContent=u<=.005?`Вся вода в бутылке: ${L(T)}`:R<=.005?`Разлито всё: ${L(T)}`:`Разлито ${L(u)} из ${L(T)}`;
+ B.of.textContent=`из ${L(T)}`;
  S.items.forEach(c=>{
-  const el=document.querySelector(`[data-id="${c.id}"]`);if(!el)return;
-  const svg=el.querySelector('.cup'),a=el.querySelector('.amt');
+  const el=card(c.id);if(!el)return;
+  const svg=el.querySelector('.art'),a=el.querySelector('.amt'),cp=el.querySelector('.capl');
   el.querySelector('.lvl').style.transform=`translateY(${lvlY(c)}px)`;
   if(!a.classList.contains('ed'))a.innerHTML=`<span class="n">${fmt(c.amt)}</span> <small>л</small>`;
+  const full=c.amt>=c.cap-.005;
+  if(!cp.classList.contains('ed'))cp.innerHTML=(full?`полная, <span class="n">${fmt(c.cap)}</span> л`:`из <span class="n">${fmt(c.cap)}</span> л`)+PEN;
+  cp.classList.toggle('full',full);
+  if(light)return;
+  const dt=el.querySelector('.dot');dt.style.setProperty('--c',c.col);dt.setAttribute('aria-label',`Цвет воды «${nm(c)}»: ${colName(c.col)}`);
   a.setAttribute('aria-label',`${nm(c)}: ${L(c.amt)}. Нажмите Enter, чтобы ввести число`);
-  svg.setAttribute('aria-valuemax',T);svg.setAttribute('aria-valuenow',c.amt);svg.setAttribute('aria-label',`${nm(c)}: ${L(c.amt)}`);
+  cp.setAttribute('aria-label',`Объём «${nm(c)}»: ${L(c.cap)}. Нажмите Enter, чтобы изменить`);
+  svg.setAttribute('aria-valuemax',c.cap);svg.setAttribute('aria-valuenow',r2(c.amt));svg.setAttribute('aria-label',`${nm(c)}: ${L(c.amt)} из ${L(c.cap)}`);
  });
- summary(R);save();
+ if(light)return;
+ $('#undo').disabled=!U.length;$('#drain').disabled=u<=0;
+ {const st=[.1,.25,.5,1,2,2.5,5,10,20,25,50,100,200,250,500].find(x=>T/x<=6)||1000;let t='';
+  for(let i=1;i*st<=T+1e-9;i++){const v=r2(i*st),y=325-v/T*225;t+=`<path class="tk" d="M182 ${y}L192 ${y}"/><text class="tl" x="196" y="${y+6}">${fmt(v)} л</text>`}
+  B.ticks.innerHTML=t;B.svg.setAttribute('aria-label',`Бутылка на ${L(T)}, в ней ${L(R)}`);
+  const vi=$('#vol');if(num(vi.value)!==T)vi.value=T}
+ panelNote();summary(R);save();
 }
 
 function summary(R){
- const it=S.items,T=S.total,tint=c=>TINTS[it.indexOf(c)%TINTS.length],pc=x=>Math.round(x/T*100)+' %';
- $('#bar').innerHTML=it.filter(c=>c.amt>0).map(c=>`<div class="seg" style="flex:0 0 ${c.amt/T*100}%;background:${tint(c)}" title="${esc(nm(c))}: ${L(c.amt)}"></div>`).join('')+(R>0?`<div class="seg rest" style="flex:0 0 ${R/T*100}%" title="В бутылке: ${L(R)}"></div>`:'');
- $('#leg').innerHTML=it.map(c=>`<li><i style="background:${tint(c)}"></i><b>${esc(nm(c))}</b><span>${L(c.amt)} · ${pc(c.amt)}</span></li>`).join('')+`<li><i class="h"></i><b>В бутылке</b><span>${L(R)} · ${pc(R)}</span></li>`;
- const P=[];
- if(!it.length)P.push('Ёмкостей нет. Добавьте первую кнопкой «+ Ёмкость», и вода пойдёт туда.');
+ const it=S.items,T=S.total,pc=x=>Math.round(x/T*100)+' %';
+ $('#bar').innerHTML=it.filter(c=>c.amt>0).map(c=>`<div class="seg" style="flex:0 0 ${c.amt/T*100}%;background:${c.col}" title="${esc(nm(c))}: ${L(c.amt)}"></div>`).join('')+(R>0?`<div class="seg rest" style="flex:0 0 ${R/T*100}%" title="В бутылке: ${L(R)}"></div>`:'');
+ $('#leg').innerHTML=it.map(c=>`<li><i style="background:${c.col}"></i><b>${esc(nm(c))}</b><span>${L(c.amt)} · ${pc(c.amt)}</span></li>`).join('')+`<li><i class="h"></i><b>В бутылке</b><span>${L(R)} · ${pc(R)}</span></li>`;
+ const Q=[];
+ if(!it.length)Q.push('Посуды нет. Откройте панель «Посуда» справа и поставьте первую на полку.');
  else{
-  P.push(R<=0?'Бутылка пуста. Чтобы долить в одну ёмкость, сначала отлейте из другой.':`В бутылке ещё ${L(R)}, их можно куда-то налить.`);
+  Q.push(R<=.005?'Бутылка пуста. Чтобы долить в одну посуду, перелейте из другой.':`В бутылке ещё ${L(R)}, их можно куда-то налить.`);
   if(it.length>1){const by=[...it].sort((a,b)=>b.amt-a.amt),hi=by[0],lo=by[by.length-1];
-   if(hi.amt!==lo.amt)P.push(`Больше всего воды в «${esc(nm(hi))}» (${L(hi.amt)}), меньше всего в «${esc(nm(lo))}» (${L(lo.amt)}).`)}
+   if(r2(hi.amt)!==r2(lo.amt))Q.push(`Больше всего воды в «${esc(nm(hi))}» (${L(hi.amt)}), меньше всего в «${esc(nm(lo))}» (${L(lo.amt)}).`)}
+  const fu=it.filter(c=>c.amt>=c.cap-.005);
+  if(fu.length)Q.push((fu.length>1?'Полные: ':'Полная: ')+fu.map(c=>`«${esc(nm(c))}»`).join(', ')+'.');
  }
- $('#ins').innerHTML=P.map(p=>`<p>${p}</p>`).join('');
+ $('#ins').innerHTML=Q.map(p=>`<p>${p}</p>`).join('');
 }
 
-$('#addb').addEventListener('click',add);
+/* colour palette: used in the panel (new vessel) and in the popover (existing vessel) */
+const palHTML=(cur,pre)=>PAL.map(([h,n])=>`<button class="sw" role="radio" aria-checked="${h===cur}" data-c="${h}" style="${swVars(h)}" title="${n}" aria-label="${n}"><i></i></button>`).join('')+`<label class="sw cust" role="radio" aria-checked="${!PAL.some(p=>p[0]===cur)}" title="Свой цвет" style="--cc:${PAL.some(p=>p[0]===cur)?'#fff':cur}"><i><b></b></i><input type="color" id="${pre}-col" value="${cur}" aria-label="Свой цвет"></label>`;
+const markPal=(box,cur)=>{box.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-checked',String(b.classList.contains('cust')?!PAL.some(p=>p[0]===cur):b.dataset.c===cur)));const cu=box.querySelector('.cust');if(cu)cu.style.setProperty('--cc',PAL.some(p=>p[0]===cur)?'#fff':cur)};
+
+let popFor=null,popSnap=null;
+function setCol(c,h){if(!isHex(h))return;c.col=h.toLowerCase();const el=card(c.id);if(el){paint(el.querySelector('.art'),c.col);el.querySelector('.dot').style.setProperty('--c',c.col)}markPal($('#pop'),c.col);summary(rem())}
+function openPop(c,btn){
+ const pop=$('#pop');popFor=c;popSnap=snap();
+ pop.innerHTML=`<p>Цвет воды · ${esc(nm(c))}</p><div class="pal">${palHTML(c.col,'pc')}</div>`;pop.hidden=false;
+ btn.setAttribute('aria-expanded','true');
+ const r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+ const x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));
+ const below=r.bottom+12+h<innerHeight-8;
+ pop.style.left=(x+scrollX)+'px';pop.style.top=((below?r.bottom+12:r.top-12-h)+scrollY)+'px';
+ pop.querySelector('.sw[aria-checked=true]')?.focus({preventScroll:true});
+ const ci=pop.querySelector('input[type=color]');
+ ci.addEventListener('input',()=>popFor&&setCol(popFor,ci.value));
+ ci.addEventListener('change',()=>closePop(true));
+}
+function closePop(back){
+ if(!popFor)return;const c=popFor;popFor=null;$('#pop').hidden=true;
+ if(popSnap&&popSnap!==snap())push(popSnap);popSnap=null;update();
+ const dt=card(c.id)?.querySelector('.dot');if(dt){dt.setAttribute('aria-expanded','false');if(back)dt.focus({preventScroll:true})}
+}
+$('#pop').addEventListener('click',e=>{const b=e.target.closest('button.sw');if(b&&popFor){setCol(popFor,b.dataset.c);closePop(true)}});
+document.addEventListener('pointerdown',e=>{if(popFor&&!e.target.closest('#pop')&&!e.target.closest('.dot'))closePop()},true);
+window.addEventListener('resize',()=>closePop());
+
+/* pouring */
+function tidy(){
+ S.items.forEach(c=>{c.amt=Math.min(c.cap,Math.max(0,r2(c.amt)))});
+ let over=r2(used()-S.total);
+ while(over>0){const big=S.items.reduce((a,c)=>c.amt>a.amt?c:a,S.items[0]);const d=Math.min(over,big.amt);big.amt=r2(big.amt-d);over=r2(over-d)}
+}
+function setupPour(){
+ if(typeof Pour==='undefined')return;
+ try{P&&P.destroy&&P.destroy()}catch(e){}
+ const capOf=id=>id==='bottle'?S.total:(item(id)||{cap:1}).cap;
+ P=Pour.create({
+  root:$('#shelf'),
+  rate:(f,t)=>Math.min(3,Math.max(.06,Math.min(capOf(f),capOf(t))/2.4)),
+  transfer:(f,t,l)=>{
+   const src=f==='bottle'?null:item(f),dst=t==='bottle'?null:item(t);
+   if((f!=='bottle'&&!src)||(t!=='bottle'&&!dst)||!(l>0))return 0;
+   const have=src?src.amt:rem();if(have<5e-4){if(src)src.amt=0;return 0}
+   const room=dst?dst.cap-dst.amt:Infinity;if(room<5e-4){if(dst)dst.amt=dst.cap;return 0}
+   const m=Math.min(l,have,room);
+   if(src)src.amt-=m;if(dst)dst.amt+=m;
+   update(true);
+   const n=performance.now();if(n-sumT>120){sumT=n;summary(rem())}
+   return m},
+  levelY:id=>id==='bottle'?bY():(item(id)?lvlY(item(id)):0),
+  amount:id=>id==='bottle'?rem():(item(id)?item(id).amt:0),
+  ghostScale:id=>{const el=id==='bottle'?$('#shelf .bcard .art'):card(id)?.querySelector('.art');const r=el?el.getBoundingClientRect():null;const m=r?Math.max(r.width,r.height):0;return Math.min(id==='bottle'?.62:1,m?240/m:1)},
+  onStart:()=>{closePop();d0=snap();document.body.classList.add('pouring')},
+  onEnd:()=>{document.body.classList.remove('pouring');tidy();const s=d0;d0=null;if(s&&s!==snap())push(s);update()},
+  onTap:id=>{if(id==='bottle')say('Возьмите бутылку и держите над посудой: вода польётся.')},
+  onBlocked:(f,t,why)=>{
+   const src=f==='bottle'?null:item(f),dst=t==='bottle'?null:item(t);
+   if(why==='empty')say(src?`«${nm(src)}» пустая, переливать нечего.`:'Бутылка пуста, переливать нечего.');
+   else if(why==='full')say(dst?`«${nm(dst)}» полная: в неё помещается ${LV(dst.cap)}.`:'Бутылка уже полная.');
+   else if(why==='low')say('Поднимите повыше: вода не льётся вверх.')}
+ });
+}
+
+/* panel */
+const pick={type:null,u:'l',col:null};
+const SUB={kumgan:'кувшин',torsyk:'фляга',kese:'пиала'};
+function renderPanel(){
+ const keys=Object.keys(VESSELS);
+ $('#vgrid').innerHTML=keys.map(k=>{const V=VESSELS[k];return`<button class="vopt" role="radio" aria-checked="false" data-k="${k}" title="${esc(V.note||V.ru)}"><span class="vth">${vesselSVG(k,'th-'+k,.6,false)}</span><b>${esc(V.kk)}</b>${SUB[k]?`<span>${SUB[k]}</span>`:''}</button>`}).join('');
+ $('#chips').innerHTML=CHIPS.map(v=>`<button class="chip" data-v="${v}" aria-pressed="false">${LV(v)}</button>`).join('');
+ pick.col=nextCol();
+ $('#npal').innerHTML=palHTML(pick.col,'np');
+ $('#vgrid').addEventListener('click',e=>{const b=e.target.closest('.vopt');if(b)choose(b.dataset.k)});
+ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setCapInput(+b.dataset.v)});
+ $('#unit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.u===pick.u)return;const v=capInput();pick.u=b.dataset.u;markUnit();if(v)setCapInput(v,true)});
+ $('#capv').addEventListener('input',markChips);
+ $('#npal').addEventListener('click',e=>{const b=e.target.closest('button.sw');if(b)pickCol(b.dataset.c)});
+ $('#np-col').addEventListener('input',e=>pickCol(e.target.value));
+ $('#addv').addEventListener('click',addVessel);
+ $('#newname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addVessel()}});
+ const least=keys.slice().sort((a,b)=>S.items.filter(c=>c.type===a).length-S.items.filter(c=>c.type===b).length)[0];
+ choose(least);
+}
+function tintThumbs(){document.querySelectorAll('#vgrid .vopt').forEach(b=>{const sv=b.querySelector('svg');if(b.dataset.k===pick.type)paint(sv,pick.col);else['--w1','--w2','--w3','--wtop'].forEach(v=>sv.style.removeProperty(v))})}
+function pickCol(h){if(!isHex(h))return;pick.col=h.toLowerCase();markPal($('#npal'),pick.col);tintThumbs()}
+function choose(k){pick.type=k;document.querySelectorAll('#vgrid .vopt').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===k)));tintThumbs();setCapInput(VESSELS[k].def)}
+function markUnit(){document.querySelectorAll('#unit button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u===pick.u)))}
+function setCapInput(v,keep){if(!keep)pick.u=v<1?'ml':'l';markUnit();$('#capv').value=pick.u==='ml'?String(Math.round(v*1000)):fmt(v);markChips()}
+function capInput(){const v=num($('#capv').value);if(!isFinite(v)||v<=0)return null;return pick.u==='ml'?v/1000:v}
+function markChips(){const v=capInput();document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',String(v!==null&&Math.abs(+b.dataset.v-v)<1e-9)))}
+function panelNote(){const n=S.items.length,full=n>=MAX;$('#addv').disabled=full;$('#pnote').textContent=full?'Полка заполнена: уберите что-нибудь, чтобы поставить новую.':`На полке ${n} из ${MAX}.`}
+function addVessel(){
+ if(busy())return;
+ if(S.items.length>=MAX){say('Полка заполнена: сначала уберите какую-нибудь посуду.');return}
+ const v=capInput();
+ if(v===null){say('Введите объём посуды, например 1 л или 500 мл.');$('#capv').focus();return}
+ const cap=r2(Math.max(CMIN,Math.min(CMAX,v)));
+ push();const V=VESSELS[pick.type],c={id:'a'+(S.n++),name:$('#newname').value.trim(),amt:0,cap,type:pick.type,col:pick.col};
+ S.items.push(c);build();$('#newname').value='';pickCol(nextCol());
+ const el=card(c.id);el.classList.add('new');setTimeout(()=>el.classList.remove('new'),600);
+ say(`${V.kk} на ${LV(cap)} стоит на полке.${c.name?'':' Подпишите её на ленте сверху.'}`);
+ if(!dock.matches){openPanel(false,true);setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),320)}
+ else el.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function openPanel(on,user){
+ document.body.classList.toggle('pan-open',on);
+ ['#panelb','#ptab'].forEach(s=>$(s).setAttribute('aria-expanded',String(on)));
+ if(user){try{localStorage.setItem(KP,on?'1':'0')}catch(e){}
+  if(on&&!dock.matches)setTimeout(()=>$('#vgrid .vopt[aria-checked=true]')?.focus(),60);
+  if(!on&&!dock.matches)$('#panelb').focus({preventScroll:true})}
+ closePop();
+}
+$('#panelb').addEventListener('click',()=>openPanel(!document.body.classList.contains('pan-open'),true));
+$('#ptab').addEventListener('click',()=>openPanel(true,true));
+$('#pclose').addEventListener('click',()=>openPanel(false,true));
+$('#scrim').addEventListener('click',()=>openPanel(false,true));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||busy())return;if(popFor){closePop(true);return}if(!dock.matches&&document.body.classList.contains('pan-open'))openPanel(false,true)});
+dock.addEventListener?.('change',()=>{if(!dock.matches)openPanel(false,false)});
+let rz=0,lastU=0;
+window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S||busy())return;const u=unitPx();if(u!==lastU){lastU=u;sizeAll()}},120)});
+
 $('#vol').addEventListener('change',setVol);
-$('#undo').addEventListener('click',()=>{if(!U.length)return;S=JSON.parse(U.pop());build();say('Последнее действие отменено.')});
-$('#drain').addEventListener('click',()=>{push();S.items.forEach(c=>c.amt=0);update();say('Вся вода снова в бутылке.')});
-let booted=false;
-const start=d=>{if(booted)return;booted=true;try{S=valid(old(d))?d:(load()||sample());build()}catch(err){const b=$('#err');b.hidden=false;b.textContent='Не удалось запустить страницу: '+(err&&err.message||err)}};
+$('#undo').addEventListener('click',()=>{if(!U.length||busy())return;closePop();S=JSON.parse(U.pop());build();say('Последнее действие отменено.')});
+$('#drain').addEventListener('click',()=>{if(busy())return;push();S.items.forEach(c=>c.amt=0);update();say('Вся вода снова в бутылке.')});
+
+const start=d=>{if(booted)return;booted=true;try{
+ if(typeof VESSELS==='undefined')throw new Error('не загрузились рисунки посуды');
+ const st=document.createElement('style');st.textContent=VESSEL_CSS;document.head.appendChild(st);
+ if(VESSEL_DEFS)$('#gdefs').insertAdjacentHTML('beforeend',VESSEL_DEFS);
+ S=valid(migrate(d))?d:(load()||sample());
+ renderPanel();build();lastU=unitPx();setupPour();
+ let p=null;try{p=localStorage.getItem(KP)}catch(e){}
+ openPanel(dock.matches&&p!=='0',false);
+}catch(err){const b=$('#err');b.hidden=false;b.textContent='Не удалось запустить страницу: '+(err&&err.message||err)}};
 try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
 if(window.claude?.hot?.ready){try{window.claude.hot.ready(start)}catch(e){}setTimeout(()=>start(window.claude?.hot?.data??{}),700)}
 else start(window.claude?.hot?.data??{});
