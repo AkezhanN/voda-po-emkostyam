@@ -53,12 +53,12 @@ button.pri:hover:not(:disabled){background:#155cc2;border-color:#155cc2}
 .layout{position:relative}
 .scene{position:relative;background-color:var(--tile);background-image:radial-gradient(110% 90% at 8% -20%,var(--sun),transparent 62%),linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);background-size:auto,56px 56px,56px 56px;background-position:0 0,-1px -1px,-1px -1px;padding-block:clamp(30px,4vw,52px)}
 .shelf{--bh:400px;display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:40px}
-.card{position:relative;display:flex;flex-direction:column;align-items:center;flex:1 0 auto;min-width:132px;padding-top:8px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;flex:1 0 auto;min-width:160px;padding-top:8px}
 .bcard{flex-grow:0}
 .bcard .art{margin-right:14px}
 .plank{position:relative;align-self:stretch;height:18px;background:repeating-linear-gradient(90deg,rgba(90,50,10,.07) 0 1px,transparent 1px 41px),linear-gradient(var(--oak1) 0 5px,var(--oak2) 5px 15px,var(--oak3) 15px)}
 .plank::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--shadow),transparent);pointer-events:none}
-.pt{position:relative;margin-top:-1px;background:var(--tag);border-radius:0 0 12px 12px;padding:8px 14px 9px;text-align:center;box-shadow:0 8px 16px -8px var(--shadow);min-width:100px;height:68px}
+.pt{position:relative;margin-top:-1px;background:var(--tag);border-radius:0 0 12px 12px;padding:8px 14px 9px;text-align:center;box-shadow:0 8px 16px -8px var(--shadow);min-width:150px;height:68px}
 .amt{font:700 22px/1.15 Unbounded,sans-serif;white-space:nowrap;cursor:text;touch-action:manipulation;border-radius:6px}
 .amt small{font:500 15px "Golos Text",sans-serif;color:var(--mute)}
 .amtrow{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -204,8 +204,8 @@ button.pri:hover:not(:disabled){background:#155cc2;border-color:#155cc2}
 .sp{order:3;flex:1 1 100%;height:0}
 #undo,#drain{order:4;flex:1 1 0;padding:0 10px}
 .scene{background-size:auto,44px 44px,44px 44px;padding-block:24px 30px}
-.shelf{--bh:250px;row-gap:28px}
-.card{min-width:104px;padding-top:6px}
+.shelf{--bh:min(250px,calc(61.2vw - 14px));row-gap:28px}
+.card{flex:1 0 calc(50% - 1px);min-width:0;padding-top:6px}
 .bcard .art{margin-right:8px}
 .tw{width:100px;margin-bottom:10px}
 .tag{font-size:20px;padding:6px 6px 4px}
@@ -1407,12 +1407,14 @@ const cardHTML=c=>{const id=c.id;return`<div class="card" data-id="${id}" data-p
 ${vesselSVG(c.type,id,c.amt/c.cap,true,c.col)}
 <div class="plank"></div><div class="pt"><div class="amtrow"><button class="dot" aria-haspopup="dialog" title="Цвет воды"></button><div class="amt" tabindex="0" role="button" title="Дважды нажмите, чтобы ввести литры"></div></div><div class="capl" tabindex="0" role="button" title="Нажмите, чтобы изменить объём посуды"></div></div></div>`};
 
-const unitPx=()=>(parseFloat(getComputedStyle($('#shelf')).getPropertyValue('--bh'))||400)/340;
+const PHONE=matchMedia('(max-width:600px)');
+const unitPx=()=>{const a=$('#shelf .bcard .art');return((a&&parseFloat(getComputedStyle(a).height))||400)/340};
 function vSize(c,u){
  const V=VESSELS[c.type],[W,H]=V.vb,bh=u*340;
  let k=u*Math.cbrt(c.cap/V.def*5/S.total);
  const lo=bh<300?56:70,hi=bh*.9;
  if(H*k<lo)k=lo/H;if(H*k>hi)k=hi/H;
+ if(PHONE.matches){const mw=$('#shelf').clientWidth/2-14;if(W*k>mw)k=mw/W}
  return[W*k,H*k]}
 function sizeAll(){const u=unitPx();S.items.forEach(c=>{const s=card(c.id)?.querySelector('.art');if(!s)return;const[w,h]=vSize(c,u);s.style.width=w.toFixed(1)+'px';s.style.height=h.toFixed(1)+'px'})}
 
@@ -1641,7 +1643,7 @@ $('#scrim').addEventListener('click',()=>openPanel(false,true));
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||busy())return;if(popFor){closePop(true);return}if(!dock.matches&&document.body.classList.contains('pan-open'))openPanel(false,true)});
 dock.addEventListener?.('change',()=>{if(!dock.matches)openPanel(false,false)});
 let rz=0,lastU=0;
-window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S||busy())return;const u=unitPx();if(u!==lastU){lastU=u;sizeAll()}},120)});
+window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S||busy())return;lastU=unitPx();sizeAll()},120)});
 
 $('#vol').addEventListener('change',setVol);
 $('#undo').addEventListener('click',()=>{if(!U.length||busy())return;closePop();S=JSON.parse(U.pop());build();say('Последнее действие отменено.')});
